@@ -168,15 +168,6 @@ a { color: inherit; text-decoration: none; }
   outline-offset: 4px;
 }
 
-.oops-soon {
-  font-family: var(--font-m);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 /* Нижняя полоса: пакмен заперт под стеной и не достаёт до кнопки */
 .oops-lane {
   position: relative;
