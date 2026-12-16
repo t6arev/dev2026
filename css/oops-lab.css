@@ -1,0 +1,388 @@
+/* Лаба «Упс»: светлый HUD. Пакмен живёт только в нижней полосе. */
+:root {
+  --ink: #0a0a0a;
+  --paper: #efefef;
+  --white: #ffffff;
+  --red: #e10600;
+  --muted: #5a5a5a;
+  --font-d: "Archivo Black", "Archivo", system-ui, sans-serif;
+  --font-b: "Manrope", system-ui, sans-serif;
+  --font-m: "IBM Plex Mono", ui-monospace, monospace;
+  --stroke: 3px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--white);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-b);
+  font-weight: 500;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.oops {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.oops-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--white);
+}
+
+.oops-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--red);
+  color: #fff;
+  border: var(--stroke) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-d);
+  font-size: 0.92rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.oops-brand span { color: #fff; }
+
+.oops-stage {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 32px;
+}
+
+.oops-copy {
+  width: min(720px, 100%);
+  display: grid;
+  gap: 16px;
+}
+
+.oops-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 10px;
+  background: var(--white);
+  border: var(--stroke) solid var(--ink);
+  font-family: var(--font-m);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.oops-kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border: 2px solid var(--ink);
+}
+
+.oops-copy h1 {
+  font-family: var(--font-d);
+  font-size: clamp(4.4rem, 22vw, 8.6rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  text-shadow: 7px 7px 0 var(--red);
+}
+
+.oops-lead {
+  max-width: 28em;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.oops-door {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.oops-door__tag {
+  justify-self: start;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-m);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.oops-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 96px;
+  padding: 18px 16px;
+  border: var(--stroke) solid var(--ink);
+  background: var(--red);
+  color: #fff;
+  box-shadow: 8px 8px 0 var(--ink);
+  font-family: var(--font-d);
+  font-size: clamp(1.35rem, 5.6vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-align: center;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.oops-home:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.oops-home:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.oops-home:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.oops-soon {
+  font-family: var(--font-m);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Нижняя полоса: пакмен заперт под стеной и не достаёт до кнопки */
+.oops-lane {
+  position: relative;
+  flex: 0 0 auto;
+  height: clamp(176px, 34vw, 260px);
+  border-top: var(--stroke) solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.oops-sign {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--white);
+  font-family: var(--font-m);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.oops-sign__exit { color: var(--red); }
+
+.oops-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42px;
+  bottom: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.oops-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.oops-dot {
+  position: absolute;
+  top: 58%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(-50%);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.oops-dot.is-eaten {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2);
+}
+
+.oops-pac {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: clamp(108px, 28vw, 200px);
+  height: clamp(108px, 28vw, 200px);
+  pointer-events: none;
+  filter: drop-shadow(4px 4px 0 var(--ink));
+  animation: oops-herd 6.4s linear infinite;
+  will-change: transform;
+}
+
+.oops-pac__body,
+.oops-pac__brow,
+.oops-pac__eye,
+.oops-pac__mad {
+  pointer-events: none;
+}
+
+.oops-pac__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--red);
+  -webkit-mask: conic-gradient(from 44deg at 50% 50%, transparent 0 28deg, #000 28deg 360deg);
+  mask: conic-gradient(from 44deg at 50% 50%, transparent 0 28deg, #000 28deg 360deg);
+  animation: oops-chomp 0.26s steps(1, end) infinite;
+}
+
+.oops-pac__eye {
+  position: absolute;
+  z-index: 3;
+  top: 27%;
+  left: 20%;
+  width: 16%;
+  height: 7%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.oops-pac__brow {
+  position: absolute;
+  z-index: 4;
+  top: 16%;
+  left: 12%;
+  width: 30%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: rotate(-24deg);
+  transform-origin: 80% 50%;
+  animation: oops-brow 0.52s ease-in-out infinite;
+}
+
+.oops-pac__mad {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 10%;
+  font-family: var(--font-d);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  line-height: 1;
+  color: var(--ink);
+  animation: oops-mad 6.4s linear infinite;
+}
+
+@keyframes oops-chomp {
+  0%, 49% {
+    -webkit-mask: conic-gradient(from 46deg at 50% 50%, transparent 0 22deg, #000 22deg 360deg);
+    mask: conic-gradient(from 46deg at 50% 50%, transparent 0 22deg, #000 22deg 360deg);
+  }
+  50%, 100% {
+    -webkit-mask: conic-gradient(from 26deg at 50% 50%, transparent 0 96deg, #000 96deg 360deg);
+    mask: conic-gradient(from 26deg at 50% 50%, transparent 0 96deg, #000 96deg 360deg);
+  }
+}
+
+@keyframes oops-brow {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(-34deg) translateY(2px); }
+}
+
+@keyframes oops-herd {
+  0% { transform: translate3d(100cqi, 0, 0) scaleX(-1); }
+  36% { transform: translate3d(6px, 0, 0) scaleX(-1); }
+  44% { transform: translate3d(6px, -18px, 0) scaleX(-1) rotate(-8deg); }
+  50% { transform: translate3d(6px, 0, 0) scaleX(-1); }
+  56% { transform: translate3d(6px, 0, 0) scaleX(1); }
+  100% { transform: translate3d(100cqi, 0, 0) scaleX(1); }
+}
+
+@keyframes oops-mad {
+  0%, 30% { opacity: 0; }
+  38%, 52% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+
+.oops-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.06) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.035) 2px,
+      rgba(0, 0, 0, 0.035) 3px
+    );
+}
+
+@media (max-width: 390px) {
+  .oops-bar { padding: 12px; }
+  .oops-brand { font-size: 0.82rem; box-shadow: 2px 2px 0 var(--ink); }
+  .oops-stage { padding: 22px 14px 24px; }
+  .oops-copy { gap: 12px; }
+  .oops-copy h1 { text-shadow: 5px 5px 0 var(--red); }
+  .oops-home {
+    min-height: 84px;
+    padding: 16px 12px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .oops-lane { height: 168px; }
+  .oops-pac { bottom: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oops-pac,
+  .oops-pac__body,
+  .oops-pac__brow,
+  .oops-pac__mad {
+    animation: none;
+  }
+  .oops-pac {
+    transform: translate3d(8px, 0, 0) scaleX(-1);
+  }
+  .oops-pac__mad { opacity: 1; }
+  .oops-home { transition: none; }
+}

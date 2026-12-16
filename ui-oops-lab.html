@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Упс — страница обновляется</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@600;700&family=Manrope:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/oops-lab.css?v=2" />
+</head>
+<body>
+  <main class="oops">
+    <header class="oops-bar">
+      <a class="oops-brand" href="/">dev<span>2026</span></a>
+    </header>
+
+    <section class="oops-stage">
+      <div class="oops-copy">
+        <p class="oops-kicker">Уровень закрыт</p>
+        <h1>Упс</h1>
+        <p class="oops-lead">На этой странице обновляется контент. Сейчас сюда рано. Вернитесь, пожалуйста, на главную.</p>
+        <div class="oops-door">
+          <span class="oops-door__tag">Выход</span>
+          <a class="oops-home" href="/">Вернуться на главную</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="oops-lane" aria-hidden="true">
+      <div class="oops-sign">
+        <span>Сюда рано</span>
+        <span class="oops-sign__exit">На выход ↑</span>
+      </div>
+      <div class="oops-track" id="oopsTrack">
+        <div class="oops-dots" id="oopsDots"></div>
+        <div class="oops-pac" id="oopsPac">
+          <span class="oops-pac__body"></span>
+          <span class="oops-pac__brow"></span>
+          <span class="oops-pac__eye"></span>
+          <span class="oops-pac__mad">!</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="oops-fx" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const track = document.getElementById("oopsTrack");
+      const dotsBox = document.getElementById("oopsDots");
+      const pac = document.getElementById("oopsPac");
+      if (!track || !dotsBox || !pac || reduce) return;
+
+      const GAP = 26;
+      let dots = [];
+
+      function buildDots() {
+        dotsBox.innerHTML = "";
+        dots = [];
+        const w = track.clientWidth || 320;
+        const n = Math.max(8, Math.floor(w / GAP) - 1);
+        for (let i = 0; i < n; i++) {
+          const d = document.createElement("i");
+          d.className = "oops-dot";
+          d.style.left = `${GAP + i * GAP}px`;
+          dotsBox.appendChild(d);
+          dots.push(d);
+        }
+      }
+
+      function eat() {
+        const pr = pac.getBoundingClientRect();
+        const cx = pr.left + pr.width / 2;
+        dots.forEach((d) => {
+          if (d.classList.contains("is-eaten")) return;
+          const r = d.getBoundingClientRect();
+          const dx = Math.abs(r.left + r.width / 2 - cx);
+          if (dx < pr.width * 0.3) d.classList.add("is-eaten");
+        });
+        if (dots.length && dots.every((d) => d.classList.contains("is-eaten"))) {
+          window.setTimeout(buildDots, 700);
+        }
+      }
+
+      buildDots();
+      window.addEventListener("resize", () => {
+        buildDots();
+      });
+      window.setInterval(eat, 80);
+    })();
+  </script>
+</body>
+</html>
