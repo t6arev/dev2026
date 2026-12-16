@@ -223,14 +223,15 @@ ul { list-style: none; }
 .gm-ico--sm { width: 22px; height: 22px; color: var(--red); }
 .gm-ico--on-dark { color: #fff; }
 
-/* hero — no photo, no graph cubes */
+/* hero — текст + живой кадр кейса */
 .gm-hero {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
   border-bottom: 2px solid var(--ink);
   min-height: min(72vh, 640px);
   width: 100%;
   max-width: none;
+  overflow: hidden;
 }
 .gm-hero-copy {
   padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 64px);
@@ -239,7 +240,45 @@ ul { list-style: none; }
   justify-content: center;
   gap: 18px;
   background: var(--paper);
-  max-width: 920px;
+  max-width: none;
+  position: relative;
+  z-index: 1;
+}
+.gm-hero-stage {
+  position: relative;
+  display: block;
+  min-height: min(72vh, 640px);
+  overflow: hidden;
+  border-left: var(--stroke) solid var(--ink);
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+.gm-hero-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.04);
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
+  filter: contrast(1.04) saturate(1.05);
+}
+.gm-hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(247, 245, 240, 0.18) 0%, transparent 22%);
+  pointer-events: none;
+}
+.gm-hero-stage:hover img {
+  transform: scale(1.08);
+  filter: contrast(1.08) saturate(1.1);
+}
+.gm-hero-stage:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
 }
 .gm-hero h1 {
   font-family: var(--font-d);
@@ -1246,16 +1285,25 @@ ul { list-style: none; }
   .gm-seo__cols,
   .gm-form { grid-template-columns: 1fr 1fr; }
   .gm-level--mid { transform: none; }
-  .gm-hero { grid-template-columns: 1fr; }
   .gm-form-copy { border-right: 0; border-bottom: var(--stroke) solid var(--ink); }
   .gm-about-photo { max-width: 280px; }
   .gm-hero,
   .gm-cases-body,
   .gm-about-grid,
   .gm-form { grid-template-columns: 1fr; }
+  .gm-hero-stage {
+    min-height: 42vh;
+    border-left: 0;
+    border-top: var(--stroke) solid var(--ink);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gm-brief__live i { animation: none; }
+  .gm-hero-stage img,
+  .gm-hero-stage:hover img {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ——— arcade atmosphere v4.4 ——— */

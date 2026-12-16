@@ -28,7 +28,7 @@
   let tx = 0;
   let ty = 0;
   let angle = 90;
-  let lastScroll = window.scrollY;
+  let railFacing = 1; /* 1 вниз, -1 вверх — держим, пока едет */
   let mode = "rail"; /* rail | hunt | bite */
   let biteEl = null;
   let biteDone = false;
@@ -284,16 +284,18 @@
     let face = 1;
     if (dist > 1.5) {
       if (mode === "bite" || mode === "hunt") {
+        /* к цели: пасть по вектору, без зеркала — иначе «сам разворачивается» */
         angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-        face = Math.abs(angle) > 90 ? -1 : 1;
-        if (face < 0) angle += 180;
+        face = 1;
       } else {
-        const scrollingDown = window.scrollY >= lastScroll - 0.5;
-        angle = scrollingDown ? 90 : -90;
+        /* рельс: смотрит туда, куда едет (вверх/вниз), не дёргается от скролла */
+        if (Math.abs(dy) > 0.6) {
+          railFacing = dy > 0 ? 1 : -1;
+        }
+        angle = railFacing > 0 ? 90 : -90;
         face = 1;
       }
     }
-    lastScroll = window.scrollY;
 
     chomp.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scaleX(${face})`;
 
