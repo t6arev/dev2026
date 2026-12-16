@@ -16,8 +16,9 @@
   const RAIL_PAD = 14;
   const MOUTH_MS = 480;
   const HUNT_MOUTH_MS = 220;
-  const HUNT_MS = 2600;
-  const HUNT_OFFSET = 36;
+  const HUNT_MS = 1800;
+  const HUNT_OFFSET = 42;
+  const HUNT_ENABLED = false; /* L06: без хаотичной охоты за курсором */
   const PREY =
     ".gm-btn, .gm-chip, .gm-dir, .gm-level, .gm-quest__step .copy, .gm-mission-item, .gm-tag, .gm-faq details summary, .gm-pick, .gm-seo__col a";
 
@@ -258,12 +259,12 @@
       scheduleBite(4000);
     }
 
-    if (now >= nextHuntAt) {
+    if (HUNT_ENABLED && now >= nextHuntAt) {
       if (startHunt()) {
         scheduleHunt();
         return;
       }
-      scheduleHunt(5000);
+      scheduleHunt(8000);
     }
   }
 
@@ -275,20 +276,26 @@
     const dx = tx - x;
     const dy = ty - y;
     const dist = Math.hypot(dx, dy) || 1;
-    const speed = mode === "bite" ? 0.28 : mode === "hunt" ? 0.16 : 0.18;
+    /* rail — плавнее; bite — чуть бодрее */
+    const speed = mode === "bite" ? 0.14 : mode === "hunt" ? 0.1 : 0.08;
     x += dx * speed;
     y += dy * speed;
 
-    if (dist > 2) {
+    let face = 1;
+    if (dist > 1.5) {
       if (mode === "bite" || mode === "hunt") {
         angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+        face = Math.abs(angle) > 90 ? -1 : 1;
+        if (face < 0) angle += 180;
       } else {
-        angle = window.scrollY >= lastScroll - 1 ? 90 : -90;
+        const scrollingDown = window.scrollY >= lastScroll - 0.5;
+        angle = scrollingDown ? 90 : -90;
+        face = 1;
       }
     }
     lastScroll = window.scrollY;
 
-    chomp.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
+    chomp.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scaleX(${face})`;
 
     if (mode === "bite" && biteEl && dist < 28 && !biteDone) {
       biteDone = true;
@@ -347,12 +354,13 @@
     setActiveNav(best.id);
     const sectionChanged = best.id !== lastSectionId;
     lastSectionId = best.id;
-    /* смена секции — шанс укусить, не всегда */
+    /* смена секции — редкий укус, не хаос */
     if (
       sectionChanged &&
       mode === "rail" &&
       performance.now() > busyUntil &&
-      Math.random() < 0.45
+      performance.now() >= nextBiteAt &&
+      Math.random() < 0.22
     ) {
       const prey = pickRandomPrey(best.el);
       if (prey) startBite(prey);
