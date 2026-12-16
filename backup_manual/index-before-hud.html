@@ -1,0 +1,557 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Разработка Telegram-ботов и AI-агентов под ключ, внедрение ИИ в бизнес-процессы, AI-ассистенты и сайты. Коммерческие решения для продаж, поддержки и автоматизации.">
+    <meta name="keywords"
+        content="разработка телеграм бота на заказ, разработка телеграмм бота под ключ, разработка чат ботов для бизнеса, внедрение ии в бизнес, внедрение ии в бизнес под ключ, разработка ии агентов для бизнеса">
+    <meta property="og:title" content="Разработка Telegram-ботов и внедрение ИИ в бизнес | dev2026.ru">
+    <meta property="og:description" content="Telegram-боты, AI-ассистенты и сайты под ключ. От идеи до готового продукта.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://dev2026.ru/">
+    <meta property="og:image" content="https://dev2026.ru/assets/brand/logo.jpg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="dev2026.ru — разработка Telegram-ботов и сайтов">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Разработка Telegram-ботов и внедрение ИИ в бизнес | dev2026.ru">
+    <meta name="twitter:description" content="Telegram-боты и AI-агенты под ключ, внедрение ИИ в бизнес-процессы, автоматизация продаж и поддержки.">
+    <meta name="twitter:image" content="https://dev2026.ru/assets/brand/logo.jpg">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="google-site-verification" content="9w9E3PrPFa4RRa7MbpFPnqPGYHdGg7LnYo0qg8ezuMU">
+    <meta name="msvalidate.01" content="05041D35F078797EE34D162C2AEF3B58">
+    <link rel="canonical" href="https://dev2026.ru/">
+    <link rel="icon" href="/assets/brand/logo.jpg" type="image/jpeg" sizes="512x512">
+    <link rel="shortcut icon" href="/assets/brand/logo.jpg" type="image/jpeg">
+    <link rel="apple-touch-icon" href="/assets/brand/logo.jpg">
+    <link rel="manifest" href="site.webmanifest">
+    <title>Разработка Telegram-ботов и внедрение ИИ в бизнес | dev2026.ru</title>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "dev2026.ru",
+        "url": "https://dev2026.ru/",
+        "image": "https://dev2026.ru/assets/brand/logo.jpg",
+        "jobTitle": "Разработчик Telegram-ботов и сайтов",
+        "description": "Разработка Telegram-ботов, AI-ассистентов и сайтов под ключ.",
+        "sameAs": ["https://t.me/t6arev"]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css?v=redesign-8">
+    <link rel="stylesheet" href="css/ui-kit-a.css?v=a1">
+    <link rel="stylesheet" href="css/forms-hud.css?v=hud3">
+    <link rel="stylesheet" href="css/motion.css?v=redesign-9">
+    <link rel="stylesheet" href="css/services.css?v=redesign-7">
+    <link rel="stylesheet" href="css/robot-scroll-hero.css?v=scrub-2">
+    <!-- Yandex.Metrika counter -->
+    <noscript><div><img src="https://mc.yandex.ru/watch/106920579" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+
+<body class="motion">
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+    <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+    <canvas id="motionWebgl" class="motion-webgl" aria-hidden="true"></canvas>
+    <div class="texture-overlay"></div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="site-nav">
+            <a href="#" class="logo">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span class="logo-text">dev2026.ru</span>
+            </a>
+            <div class="nav-links">
+                <a href="#portfolio" class="nav-link">Кейсы</a>
+                <a href="#process" class="nav-link">Процесс</a>
+                <a href="#about" class="nav-link">Обо мне</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#servicesHub" class="nav-link">Услуги</a>
+            </div>
+            <span class="nav-status"><span class="dot"></span>Открыт для проектов</span>
+            <a href="#" class="cta-button" onclick="openModal(); return false;">Начать проект ↗</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- Hero Section (Robot scroll hero) -->
+        <header class="hero motion-hero robot-scroll-hero" id="robotScrollHero" data-count="ВВЕДЕНИЕ">
+            <div class="robot-scroll-sticky" aria-hidden="true">
+                <div class="robot-scroll-stage">
+                    <div class="robot-scroll-media">
+                        <img class="robot-scroll-poster" src="assets/motion/robot-poster.webp?v=hq4" alt="" width="1280" height="720" decoding="async">
+                        <video class="robot-scroll-video"
+                            muted playsinline webkit-playsinline preload="auto"
+                            data-src-scrub="assets/motion/robot-scroll-scrub.mp4"
+                            data-src-lite="assets/motion/robot-scroll-lite-720.mp4"
+                            poster="assets/motion/robot-poster.webp?v=hq4"
+                            disablepictureinpicture></video>
+                        <img class="robot-scroll-final" src="assets/motion/robot-final.webp?v=hq4" alt="" width="1280" height="720" decoding="async">
+                        <div class="robot-scroll-dim"></div>
+                        <div class="robot-scroll-visor-glow"></div>
+                        <div class="robot-scroll-reveal">
+                            <div class="robot-scroll-reveal-fill"></div>
+                        </div>
+                    </div>
+                    <div class="robot-scroll-readability"></div>
+                </div>
+            </div>
+            <div class="hero-grid robot-scroll-copy">
+                <div class="hero-main">
+                    <h1 class="hero-title">Разрабатываю <span class="hero-rotator" id="heroRotator"><span class="hero-rotator-word is-visible">Telegram-ботов</span><span class="hero-rotator-word">приложения</span><span class="hero-rotator-word">Mini Apps</span><span class="hero-rotator-word">AI-ассистентов</span></span> и внедряю <span class="accent">ИИ&nbsp;в&nbsp;бизнес</span> под ключ.</h1>
+                    <p class="lead">
+                        Делаю коммерческие решения: разработка телеграм-ботов на заказ, AI-ассистенты и внедрение ИИ в бизнес-процессы для продаж, поддержки и автоматизации.
+                    </p>
+                    <div class="hero-cta-row">
+                        <button onclick="openModal()" class="primary-btn">
+                            Обсудить проект
+                        </button>
+                        <a href="#" class="secondary-btn" onclick="openModal(); return false;">
+                            Написать в Telegram
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-ambient" data-parallax-scene>
+                        <span class="hero-light hero-light--main" data-depth="0.18"></span>
+                        <span class="hero-light hero-light--soft" data-depth="0.08"></span>
+                        <span class="hero-glass hero-glass--one" data-depth="0.12"></span>
+                        <span class="hero-glass hero-glass--two" data-depth="0.2"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section" data-count="КЕЙСЫ">
+            <div class="section-head">
+                <span class="kicker-mono"><span class="dot"></span>ИЗБРАННЫЕ ПРОЕКТЫ</span>
+                <h2 class="section-title">Кейсы</h2>
+            </div>
+            <div class="portfolio-filters" id="portfolioFilters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="bots">Боты</button>
+                <button class="filter-btn" data-filter="miniapps">Mini Apps</button>
+                <button class="filter-btn" data-filter="sites">Сайты</button>
+            </div>
+            <div class="portfolio-accordion" id="portfolioGrid"></div>
+            <nav class="portfolio-crawlable" aria-label="Все кейсы в HTML">
+                <a href="/cases/ai-assistant-business/">AI-ассистент для бизнеса на базе корпоративной базы знаний</a>
+                <a href="/cases/ai-bot-telegram/">Telegram-бот с искусственным интеллектом</a>
+                <a href="/cases/razrabotka-ii-agentov-ai-platforma/">Разработка ИИ-агентов и AI-платформы</a>
+                <a href="/cases/telegram-bot-dlya-treydinga/">Telegram-бот для трейдинга и анализа криптовалютного рынка</a>
+                <a href="/cases/vpn-bot-telegram/">VPN-бот для Telegram</a>
+                <a href="/cases/ii-v-prodazhi-b2b-rassylki/">Внедрение ИИ в продажи и B2B-рассылки</a>
+            </nav>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="section process" data-count="ПРОЦЕСС">
+            <div class="section-head">
+                <span class="kicker-mono"><span class="dot"></span>КАК РАБОТАЮ</span>
+                <h2 class="section-title">Как работаю</h2>
+            </div>
+            <div class="process-stage">
+                <div class="process-track" id="processTrack">
+                    <div class="process-step" data-reveal>
+                        <span class="num">01</span>
+                        <h3>Бриф</h3>
+                        <p>Разбираю задачу, цели и контекст. Слушаю, уточняю, фиксирую сценарий.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="1">
+                        <span class="num">02</span>
+                        <h3>Стратегия</h3>
+                        <p>Структура продукта, MVP, дорожная карта и выбор стека.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="2">
+                        <span class="num">03</span>
+                        <h3>Дизайн</h3>
+                        <p>Логика интерфейса и сценарии: понятно, аккуратно, под задачу.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="3">
+                        <span class="num">04</span>
+                        <h3>Разработка</h3>
+                        <p>Сборка, интеграции с CRM, API и платежами, тестирование.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="4">
+                        <span class="num">05</span>
+                        <h3>Запуск</h3>
+                        <p>Релиз, поддержка и развитие продукта после старта.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prices Section -->
+        <section id="prices" class="section" data-count="СТОИМОСТЬ">
+            <div class="section-head">
+                <span class="kicker-mono"><span class="dot"></span>ПРОЗРАЧНЫЕ ЦЕНЫ</span>
+                <h2 class="section-title">Стоимость</h2>
+            </div>
+            <div class="prices-grid">
+                <div class="price-card">
+                    <div class="card-icon" style="margin: 0 auto 24px auto;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="price-title">Телеграм-боты и Mini Apps</h3>
+                    <div class="price-value"><small>от</small> 10 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <div class="card-icon" style="margin: 0 auto 24px auto;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="price-title">AI-ассистенты</h3>
+                    <div class="price-value"><small>от</small> 15 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <div class="card-icon" style="margin: 0 auto 24px auto;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 12h16"></path>
+                            <path d="M12 4v16"></path>
+                            <circle cx="12" cy="12" r="9"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="price-title">Внедрение ИИ</h3>
+                    <div class="price-value"><small>от</small> 25 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <div class="card-icon" style="margin: 0 auto 24px auto;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="price-title">Кастомные решения</h3>
+                    <div class="price-value"><small>от</small> 40 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <div class="card-icon" style="margin: 0 auto 24px auto;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7h16"></path>
+                            <path d="M7 4v16"></path>
+                            <path d="M17 4v16"></path>
+                            <path d="M4 17h16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="price-title">Сайты</h3>
+                    <div class="price-value"><small>от</small> 50 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <div class="card-icon" style="margin: 0 auto 24px auto;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3 class="price-title">Приложения</h3>
+                    <div class="price-value"><small>от</small> 80 000 ₽</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section section--about" data-count="ОБО МНЕ">
+            <div class="section-head">
+                <span class="kicker-mono"><span class="dot"></span>КТО ДЕЛАЕТ</span>
+                <h2 class="section-title">Обо мне</h2>
+            </div>
+            <div class="about-lead-grid" data-reveal>
+                <figure class="about-portrait">
+                    <img src="assets/img/ЭТО Я.jpg" alt="Разработчик dev2026.ru" loading="lazy" decoding="async" width="420" height="525">
+                    <figcaption>dev2026 · разработчик</figcaption>
+                </figure>
+                <p class="lead" style="margin:0;">Разрабатываю цифровые продукты: Telegram-ботов, AI-ассистентов, веб-сервисы и автоматизацию. Помогаю бизнесу быстрее запускаться, автоматизироваться и расти.</p>
+            </div>
+            <div class="about-highlights">
+                <article class="about-pill about-stat" data-stat-target="7" data-stat-step="1">
+                    <strong><span class="stat-counter">0</span>+ лет</strong>
+                    <span>в разработке</span>
+                </article>
+                <article class="about-pill about-stat" data-stat-target="100" data-stat-step="10">
+                    <strong><span class="stat-counter">0</span>+</strong>
+                    <span>реализованных задач</span>
+                </article>
+                <article class="about-pill about-stat" data-stat-target="2019" data-stat-start="2015" data-stat-step="1">
+                    <strong>c <span class="stat-counter">2015</span></strong>
+                    <span>частная практика</span>
+                </article>
+                <article class="about-pill about-stat" data-stat-type="text">
+                    <strong>Под ключ</strong>
+                    <span>от идеи до запуска</span>
+                </article>
+            </div>
+
+            <div class="about-grid">
+                <article class="about-story-card">
+                    <span class="about-kicker">Кто я</span>
+                    <h3>Разрабатываю цифровые продукты, которые помогают бизнесу быстрее запускаться, автоматизироваться и расти.</h3>
+                    <p>Работаю на стыке <strong>Telegram-ботов</strong>, <strong>веб-сервисов</strong>, <strong>автоматизации</strong> и <strong>AI-решений</strong>. Для меня важен не просто код, а понятная логика продукта: что приносит пользу пользователю, что упрощает работу команде и что можно масштабировать дальше.</p>
+                </article>
+
+                <article class="about-story-card">
+                    <span class="about-kicker">Подход</span>
+                    <h3>Подключаюсь от идеи до рабочего запуска и помогаю принять ключевые продуктовые решения.</h3>
+                    <p>Если у проекта ещё нет чёткого ТЗ, помогаю собрать структуру, определить MVP, продумать интеграции и выбрать адекватный путь запуска без лишней сложности.</p>
+                    <p class="about-closing">Коротко: делаю не «просто разработку», а рабочую систему под задачу бизнеса.</p>
+                </article>
+            </div>
+
+            <div class="about-benefits-panel">
+                <div class="about-benefits-head">
+                    <span class="about-kicker">Что получаете</span>
+                    <h3>Основное, за чем ко мне приходят</h3>
+                </div>
+                <ul class="about-benefits-grid">
+                    <li>Проработку идеи и структуры продукта</li>
+                    <li>Telegram-ботов, AI-ассистентов и веб-сервисы</li>
+                    <li>Интеграции с CRM, API, платежами и нейросетями</li>
+                    <li>Запуск, поддержку и развитие после релиза</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="faq" class="section" data-count="FAQ">
+            <div class="section-head">
+                <span class="kicker-mono"><span class="dot"></span>ВОПРОСЫ И ОТВЕТЫ</span>
+                <h2 class="section-title">FAQ</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Сколько стоит разработка?</summary>
+                    <p>Зависит от задачи и интеграций. Быстрые проекты стартуют от 5 000 ₽, полноценные продукты —
+                        выше. После короткого брифа даю понятную вилку стоимости.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Сколько стоит разработка Telegram-бота на заказ?</summary>
+                    <p>Стоимость разработки Telegram-бота зависит от логики, интеграций и кабинета администратора. MVP обычно стартует от 10 000 ₽, сложные решения рассчитываю после брифа.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Что входит во внедрение ИИ в бизнес под ключ?</summary>
+                    <p>Внедрение ИИ под ключ включает аудит процессов, выбор сценариев, настройку AI-ассистента или AI-агентов, интеграции с CRM/API и запуск в рабочем контуре компании.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Можно без готового ТЗ?</summary>
+                    <p>Да. Если есть только идея, помогаю собрать структуру проекта: что делать в первой версии, что
+                        отложить и как запуститься быстрее.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>С какими задачами работаете?</summary>
+                    <p>Telegram-боты, Mini Apps, AI-сервисы, сайты, автоматизация и кастомные решения как для бизнеса,
+                        так и для личных задач.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Сколько занимает запуск?</summary>
+                    <p>Простые MVP можно запустить за 7-14 дней. Более сложные кейсы с интеграциями — от 3-6 недель.
+                        Срок фиксируем до старта.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="services-hub-footer section" aria-label="Услуги и экспертиза">
+            <div class="container">
+                <div class="services-hub-footer-head" data-reveal>
+                    <span class="services-hub-kicker">Экспертиза</span>
+                    <h2>5 направлений разработки</h2>
+                    <p>Карта задач, которые закрывает проект: от Telegram и AI до веб-сервисов, приложений и кастомной автоматизации.</p>
+                    <p class="services-hub-static-link"><a href="/services/">Все услуги и направления ↗</a></p>
+                </div>
+                <div id="servicesHub" data-reveal></div>
+                <noscript>
+                    <nav class="services-hub-noscript" aria-label="Услуги">
+                        <ul>
+                            <li><a href="/services/">Все услуги</a></li>
+                            <li><a href="/services/telegram-bots/">Telegram-боты</a></li>
+                            <li><a href="/services/telegram-bots/ai-bots/">AI-боты Telegram</a></li>
+                            <li><a href="/services/ai-implementation/">Внедрение ИИ</a></li>
+                            <li><a href="/services/ai-assistants/">AI-ассистенты</a></li>
+                            <li><a href="/services/ai-agents/">ИИ-агенты</a></li>
+                            <li><a href="/services/web-development/">Сайты и веб-сервисы</a></li>
+                        </ul>
+                    </nav>
+                </noscript>
+            </div>
+        </section>
+
+        <section class="final-cta" data-reveal>
+            <h3>Готов обсудить вашу задачу и предложить лучший формат</h3>
+            <p>Выберите удобный вариант: пройти короткий онбординг с вопросами или сразу написать в Telegram.</p>
+            <div class="cta-actions">
+                <button onclick="openModal()" class="primary-btn">Обсудить проект</button>
+                <a href="#" class="secondary-btn" onclick="openModal(); return false;">Написать
+                    в Telegram</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#" class="social-btn" onclick="openModal(); return false;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </a>
+                </div>
+                <div style="margin-top: 48px; color: var(--text-muted); font-size: 0.8rem;">
+                    © 2026 dev2026.ru · ИНН: 4019320663
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#portfolio"><span>01</span>Кейсы</a>
+        <a href="#process"><span>02</span>Процесс</a>
+        <a href="#prices"><span>03</span>Цены</a>
+        <a href="#about"><span>04</span>Обо мне</a>
+        <a href="#faq"><span>05</span>FAQ</a>
+        <a href="#servicesHub"><span>06</span>Услуги</a>
+        <a href="#" class="mobile-cta" onclick="openModal(); return false;">Написать в Telegram ↗</a>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Fullscreen">
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="cost-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">&times;</button>
+            <div class="modal-header">
+                <h3>Обсудить проект</h3>
+                <p class="modal-subtitle"><strong>Первичная консультация бесплатно.</strong> Оставьте контакт — разберём задачу и вернусь с вилкой по срокам.</p>
+            </div>
+
+                        <form id="quizForm" class="f-hud f-hud--modal" data-lead-form data-lead-source="квиз «Обсудить проект»" novalidate>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div class="field">
+                    <label class="sr-only" for="modalName">Имя</label>
+                    <input id="modalName" name="name" placeholder="Как к вам обращаться" required autocomplete="name">
+                </div>
+                <div class="field">
+                    <div class="channels" data-channels role="group" aria-label="Куда написать">
+                        <button type="button" class="ch active" data-channel="telegram">Telegram</button>
+                        <button type="button" class="ch" data-channel="phone">Телефон</button>
+                        <button type="button" class="ch" data-channel="email">Почта</button>
+                    </div>
+                    <input type="hidden" name="channel" value="telegram">
+                </div>
+                <div class="field">
+                    <label class="sr-only" for="modalContact">Контакт</label>
+                    <input id="modalContact" class="contact-value-input" name="contact" placeholder="@username или t.me/..." required>
+                </div>
+                <label class="ui-a-check consent-wrap">
+                    <input type="checkbox" name="pdn" required>
+                    <span class="mark">✓</span>
+                    <span class="txt">Ознакомлен(а) с <a href="/privacy-policy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> и даю согласие на <a href="/privacy-policy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+                </label>
+                <button type="submit" class="submit">Отправить заявку</button>
+                <p class="form-error" hidden></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Float Contact Widget -->
+    <div class="float-widget" id="floatWidget">
+        <div class="float-panel" id="floatPanel">
+            <div class="float-tabs">
+                <button class="float-tab active" data-float-tab="tg">Написать в ТГ</button>
+                <button class="float-tab" data-float-tab="call">Заявка</button>
+            </div>
+            <div class="float-tab-content active" id="floatTabTg">
+                <button type="button" class="float-tg-btn" onclick="openModal(); return false;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z" />
+                    </svg>
+                    Написать в Telegram
+                </button>
+            </div>
+            <div class="float-tab-content" id="floatTabCall">
+                <form id="callbackForm" class="f-hud f-hud--float" data-lead-form data-lead-source="виджет «Заказать звонок»" novalidate>
+                    <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="field">
+                        <input type="text" placeholder="Как к вам обращаться" name="name" required autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <div class="channels" data-channels role="group" aria-label="Куда написать">
+                            <button type="button" class="ch active" data-channel="telegram">Telegram</button>
+                            <button type="button" class="ch" data-channel="phone">Телефон</button>
+                            <button type="button" class="ch" data-channel="email">Почта</button>
+                        </div>
+                        <input type="hidden" name="channel" value="telegram">
+                    </div>
+                    <div class="field">
+                        <input type="text" class="contact-value-input" name="contact" placeholder="@username или t.me/..." required>
+                    </div>
+                    <label class="ui-a-check consent-wrap">
+                        <input type="checkbox" name="pdn" required>
+                        <span class="mark">✓</span>
+                        <span class="txt">Ознакомлен(а) с <a href="/privacy-policy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> и даю согласие на <a href="/privacy-policy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+                    </label>
+                    <button type="submit" class="submit">Отправить заявку</button>
+                    <p class="form-error" hidden></p>
+                </form>
+            </div>
+        </div>
+        <button class="float-toggle float-toggle--magnet" id="floatToggle" aria-label="Открыть контакты" type="button">
+            <span class="float-magnet-arr" aria-hidden="true">↗</span>
+            <span class="float-magnet-txt">Обсудить</span>
+        </button>
+    </div>
+
+    <script src="js/config.js?v=hud5" defer></script>
+    <script src="js/leads.js?v=hud5" defer></script>
+    <script src="js/cases-data.js" defer></script>
+    <script src="js/services-data.js?v=service-page-43" defer></script>
+    <script src="js/services-render.js?v=service-page-43" defer></script>
+    <script src="js/case-collage.js" defer></script>
+    <script src="js/analytics.js" defer></script>
+    <script src="js/particles.js" defer></script>
+    <script src="js/robot-scroll-hero.js?v=scrub-2" defer></script>
+    <script src="js/main.js?v=service-page-44" defer></script>
+    <script src="js/motion-scenes.js?v=service-page-43" defer></script>
+    <script src="js/motion.js?v=service-page-43" defer></script>
+
+</body>
+
+</html>

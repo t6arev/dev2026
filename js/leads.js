@@ -257,7 +257,8 @@ function initHudLeadForms() {
 
             const source = this.dataset.leadSource
                 || (pageTitle ? `страница кейса «${pageTitle}»` : 'сайт');
-            const task = pageTitle ? `Интересует похожий проект: ${pageTitle}` : undefined;
+            const taskText = this.querySelector('[name="task"]')?.value.trim() || '';
+            const task = taskText || (pageTitle ? `Интересует похожий проект: ${pageTitle}` : undefined);
 
             try {
                 const payload = {
