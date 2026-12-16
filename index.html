@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/hud-main.css?v=5.2l06e">
+    <link rel="stylesheet" href="css/hud-main.css?v=5.2l07">
     <!-- Yandex.Metrika counter -->
     <noscript><div><img src="https://mc.yandex.ru/watch/106920579" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
@@ -81,21 +81,47 @@
     <header class="gm-hero" id="hero">
       <div class="gm-hero-copy">
         <h1>
-          <span>Веб-разработка</span>
-          <span class="gm-hero-accent"><span class="gm-hero-rot is-in" id="gmHeroRot">Сайты</span></span>
+          <span>Создаю</span>
+          <span class="gm-hero-accent"><span class="gm-hero-rot is-in" id="gmHeroRot">Веб-проекты</span></span>
         </h1>
-        <p class="lead">Закрываю полный цикл: боты, автоматизация и рост в поиске — от идеи до запуска.</p>
+        <p class="lead">Разрабатываю технологические решения для бизнеса и частных проектов, автоматизирую процессы, внедряю ИИ и превращаю идеи в работающие продукты</p>
         <div class="gm-hero-actions">
           <a class="gm-btn gm-btn--red gm-btn--lg" href="#contact" id="gmPacFirstBite">Обсудить проект</a>
           <a class="gm-btn gm-btn--white gm-btn--lg" href="#cases">Смотреть кейсы</a>
         </div>
         <div class="gm-socials">
           <a href="https://t.me/t6arev" target="_blank" rel="noopener">TG</a>
-          <a href="/">WEB</a>
         </div>
       </div>
       <div class="gm-hero-stage" aria-hidden="true">
-        <canvas id="gmHeroRing" width="420" height="420"></canvas>
+        <div class="ls-board" id="lsBoard">
+          <div class="ls-grid" id="lsGrid">
+            <article class="ls-tile is-play" data-i="0">
+              <p class="ls-name">
+                <strong>Веб-разработка</strong><span class="ls-rest">сайты, веб-приложения</span>
+              </p>
+              <span class="ls-stamp">PLAY</span>
+            </article>
+            <article class="ls-tile" data-i="1">
+              <p class="ls-name">
+                <strong>Внедрение ИИ</strong><span class="ls-rest">автоматизация, интеграции</span>
+              </p>
+              <span class="ls-stamp">PLAY</span>
+            </article>
+            <article class="ls-tile" data-i="2">
+              <p class="ls-name">
+                <strong>Telegram-боты</strong><span class="ls-rest">Mini Apps, Backend-разработка</span>
+              </p>
+              <span class="ls-stamp">PLAY</span>
+            </article>
+            <article class="ls-tile" data-i="3">
+              <p class="ls-name">
+                <strong>SEO-продвижение</strong><span class="ls-rest">UX/UI-дизайн, проектирование</span>
+              </p>
+              <span class="ls-stamp">PLAY</span>
+            </article>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -304,7 +330,7 @@
     </div>
   </div>
 
-  <div class="gm-note">GAME SELECT · v5.2</div>
+  <div class="gm-note">GAME SELECT · v5.2l07</div>
 
   <script src="js/config.js"></script>
   <script src="js/analytics.js"></script>
@@ -312,6 +338,6 @@
   <script src="js/cases-data.js?v=5.0d"></script>
   <script src="js/hud-main.js?v=5.2l01"></script>
   <script src="js/gm-arcade.js?v=5.2l06c"></script>
-  <script src="js/gm-hero-ring.js?v=1"></script>
+  <script src="js/gm-hero-levels.js?v=1"></script>
 </body>
 </html>

@@ -203,8 +203,8 @@ ul { list-style: none; }
 .gm-btn--white { background: var(--white); }
 .gm-btn--ink { background: var(--ink); color: #fff; }
 .gm-btn--lg {
-  padding: 16px 22px;
-  font-size: 0.92rem;
+  padding: 18px 24px;
+  font-size: 0.98rem;
 }
 .gm-icon-mount {
   position: absolute;
@@ -256,18 +256,15 @@ ul { list-style: none; }
   overflow: hidden;
   border-left: var(--stroke) solid var(--ink);
   background: #121212;
-}
-.gm-hero-stage canvas {
-  display: block;
-  max-width: 100%;
+  padding: clamp(24px, 4vw, 48px);
 }
 .gm-hero h1 {
   font-family: var(--font-d);
-  font-size: clamp(2.7rem, 6.6vw, 5.1rem);
+  font-size: clamp(2.9rem, 6.8vw, 5.4rem);
   line-height: 0.94;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  max-width: 12ch;
+  max-width: 14ch;
   display: flex;
   flex-direction: column;
   gap: 0.02em;
@@ -282,7 +279,7 @@ ul { list-style: none; }
 .gm-hero-rot {
   display: inline-block;
   color: var(--red);
-  transition: opacity .18s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+  transition: opacity .28s ease, transform .36s cubic-bezier(.2,.8,.2,1);
 }
 .gm-hero-rot.is-out {
   opacity: 0;
@@ -294,9 +291,99 @@ ul { list-style: none; }
 }
 .gm-hero .lead {
   color: var(--muted);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-size: clamp(1.15rem, 1.75vw, 1.42rem);
   line-height: 1.45;
-  max-width: 34ch;
+  max-width: 38ch;
+}
+
+/* Level Select — правая колонка героя */
+.ls-board {
+  width: min(100%, 560px);
+  animation: ls-hang 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+.ls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.ls-tile {
+  position: relative;
+  min-height: 188px;
+  padding: 26px 22px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--paper);
+  border: var(--stroke) solid var(--ink);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  overflow: hidden;
+  transition:
+    background .45s ease,
+    color .45s ease,
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    box-shadow .45s ease;
+}
+.ls-name {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(0.98rem, 1.55vw, 1.15rem);
+  line-height: 1.28;
+}
+.ls-name strong {
+  display: block;
+  font-family: var(--font-d);
+  font-weight: 400;
+  font-size: clamp(1.22rem, 2.05vw, 1.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.ls-rest {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-b);
+  font-weight: 500;
+  font-size: 0.92em;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.ls-tile.is-play .ls-rest {
+  color: rgba(255, 255, 255, 0.78);
+}
+.ls-stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border: 2px solid var(--ink);
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-m);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transform: translateY(6px) rotate(-6deg);
+  transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.ls-tile.is-play {
+  background: var(--red);
+  color: #fff;
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.ls-tile.is-play .ls-stamp {
+  opacity: 1;
+  transform: translateY(0) rotate(-6deg);
+}
+@keyframes ls-hang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 .gm-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .gm-socials { display: flex; gap: 8px; }
@@ -1299,18 +1386,24 @@ ul { list-style: none; }
     min-height: 0;
   }
   .gm-hero h1 {
-    max-width: 12ch;
-    font-size: clamp(2.35rem, 11vw, 3.4rem);
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
   }
   .gm-hero-stage {
     min-height: 48vh;
     border-left: 0;
     border-top: var(--stroke) solid var(--ink);
+    padding: 28px 20px;
   }
+  .ls-board { width: min(100%, 460px); }
+  .ls-tile { min-height: 156px; padding: 20px 16px 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gm-brief__live i { animation: none; }
   .gm-hero-rot { transition: none; }
+  .ls-board { animation: none; }
+  .ls-tile,
+  .ls-stamp { transition: none; }
 }
 
 /* ——— arcade atmosphere v4.4 ——— */
