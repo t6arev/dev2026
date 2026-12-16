@@ -227,10 +227,10 @@ ul { list-style: none; }
 .gm-ico--sm { width: 22px; height: 22px; color: var(--red); }
 .gm-ico--on-dark { color: #fff; }
 
-/* hero — крупный текст + превью кейсов */
+/* hero — текст + кольцо профиля */
 .gm-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   border-bottom: 2px solid var(--ink);
   min-height: min(88vh, 820px);
   width: 100%;
@@ -250,74 +250,16 @@ ul { list-style: none; }
 }
 .gm-hero-stage {
   position: relative;
-  display: block;
+  display: grid;
+  place-items: center;
   min-height: min(88vh, 820px);
   overflow: hidden;
   border-left: var(--stroke) solid var(--ink);
-  background:
-    radial-gradient(ellipse at 70% 40%, rgba(225, 6, 0, 0.18), transparent 55%),
-    #141414;
-  color: #fff;
-  text-decoration: none;
+  background: #121212;
 }
-.gm-hero-preview {
-  position: absolute;
-  inset: 8% 6% 10% 8%;
-  pointer-events: none;
-}
-.gm-hero-preview__shot {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid #0a0a0a;
-  box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.35);
-  background: #222;
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
-}
-.gm-hero-preview__shot.is-back {
-  transform: translate(-10%, 6%) rotate(-4deg) scale(0.9);
-  filter: brightness(0.55) saturate(0.8);
-  z-index: 1;
-}
-.gm-hero-preview__shot.is-mid {
-  transform: translate(8%, -2%) rotate(3.5deg) scale(0.94);
-  filter: brightness(0.72) saturate(0.9);
-  z-index: 2;
-}
-.gm-hero-preview__shot.is-front {
-  transform: translate(0, 0) rotate(-0.6deg) scale(1);
-  filter: contrast(1.05) saturate(1.05);
-  z-index: 3;
-  animation: gmHeroFloat 7.5s ease-in-out infinite;
-}
-.gm-hero-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(247, 245, 240, 0.28) 0%, transparent 28%);
-  pointer-events: none;
-  z-index: 4;
-}
-.gm-hero-stage:hover .gm-hero-preview__shot.is-back {
-  transform: translate(-14%, 4%) rotate(-5deg) scale(0.9);
-}
-.gm-hero-stage:hover .gm-hero-preview__shot.is-mid {
-  transform: translate(12%, -4%) rotate(4.5deg) scale(0.95);
-}
-.gm-hero-stage:hover .gm-hero-preview__shot.is-front {
-  transform: translate(0, -2%) rotate(0deg) scale(1.03);
-  filter: contrast(1.08) saturate(1.1);
-}
-.gm-hero-stage:focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: -3px;
-}
-@keyframes gmHeroFloat {
-  0%, 100% { transform: translate(0, 0) rotate(-0.6deg) scale(1); }
-  50% { transform: translate(0, -10px) rotate(0.4deg) scale(1.015); }
+.gm-hero-stage canvas {
+  display: block;
+  max-width: 100%;
 }
 .gm-hero h1 {
   font-family: var(--font-d);
@@ -325,13 +267,31 @@ ul { list-style: none; }
   line-height: 0.94;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  max-width: 11ch;
+  max-width: 12ch;
   display: flex;
   flex-direction: column;
   gap: 0.02em;
 }
-.gm-hero h1 span { display: block; }
-.gm-hero-accent { color: var(--red); }
+.gm-hero h1 > span { display: block; }
+.gm-hero-accent {
+  color: var(--red);
+  display: block;
+  min-height: 1.05em;
+  overflow: hidden;
+}
+.gm-hero-rot {
+  display: inline-block;
+  color: var(--red);
+  transition: opacity .18s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.gm-hero-rot.is-out {
+  opacity: 0;
+  transform: translateY(18%);
+}
+.gm-hero-rot.is-in {
+  opacity: 1;
+  transform: none;
+}
 .gm-hero .lead {
   color: var(--muted);
   font-size: clamp(1.1rem, 1.6vw, 1.35rem);
@@ -1347,21 +1307,10 @@ ul { list-style: none; }
     border-left: 0;
     border-top: var(--stroke) solid var(--ink);
   }
-  .gm-hero-preview {
-    inset: 10% 8% 12% 8%;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gm-brief__live i { animation: none; }
-  .gm-hero-preview__shot.is-front {
-    animation: none;
-  }
-  .gm-hero-stage:hover .gm-hero-preview__shot.is-back,
-  .gm-hero-stage:hover .gm-hero-preview__shot.is-mid,
-  .gm-hero-stage:hover .gm-hero-preview__shot.is-front {
-    transform: none;
-    transition: none;
-  }
+  .gm-hero-rot { transition: none; }
 }
 
 /* ——— arcade atmosphere v4.4 ——— */

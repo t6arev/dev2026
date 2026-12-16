@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/hud-main.css?v=5.2l06d">
+    <link rel="stylesheet" href="css/hud-main.css?v=5.2l06e">
     <!-- Yandex.Metrika counter -->
     <noscript><div><img src="https://mc.yandex.ru/watch/106920579" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
@@ -82,8 +82,7 @@
       <div class="gm-hero-copy">
         <h1>
           <span>Веб-разработка</span>
-          <span>сайты и сервисы</span>
-          <span class="gm-hero-accent">внедрение ИИ</span>
+          <span class="gm-hero-accent"><span class="gm-hero-rot is-in" id="gmHeroRot">Сайты</span></span>
         </h1>
         <p class="lead">Закрываю полный цикл: боты, автоматизация и рост в поиске — от идеи до запуска.</p>
         <div class="gm-hero-actions">
@@ -95,13 +94,9 @@
           <a href="/">WEB</a>
         </div>
       </div>
-      <a class="gm-hero-stage" href="#cases" aria-label="Превью кейсов — открыть раздел">
-        <div class="gm-hero-preview" aria-hidden="true">
-          <img class="gm-hero-preview__shot is-back" src="assets/img/кейс биржа.png" alt="" width="720" height="900" loading="eager" />
-          <img class="gm-hero-preview__shot is-mid" src="assets/img/КЕЙС БОТ 3.jpg" alt="" width="720" height="900" loading="eager" />
-          <img class="gm-hero-preview__shot is-front" src="assets/img/кейс-b2b-outreach-hero.jpg" alt="" width="960" height="1200" fetchpriority="high" />
-        </div>
-      </a>
+      <div class="gm-hero-stage" aria-hidden="true">
+        <canvas id="gmHeroRing" width="420" height="420"></canvas>
+      </div>
     </header>
 
     <section class="gm-cases gm-section" id="cases" data-reveal>
@@ -317,5 +312,6 @@
   <script src="js/cases-data.js?v=5.0d"></script>
   <script src="js/hud-main.js?v=5.2l01"></script>
   <script src="js/gm-arcade.js?v=5.2l06c"></script>
+  <script src="js/gm-hero-ring.js?v=1"></script>
 </body>
 </html>
