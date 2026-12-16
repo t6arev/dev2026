@@ -1324,7 +1324,7 @@ ul { list-style: none; }
   position: absolute;
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: #0a0a0a;
   /* лоб / сзади: рот справа — глаз слева-сверху, вне выреза */
   top: 5px;
@@ -1343,47 +1343,66 @@ ul { list-style: none; }
   transform: scale(1.04);
 }
 
-/* лёгкий укус — заметно, но тихо */
+/* укус — видно, как край кнопки «откусили» */
 .is-swallowed {
-  animation: gmChewSoft 1.05s ease forwards;
+  animation: gmChewSoft 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   pointer-events: none;
+  transform-origin: 85% 40%;
 }
 @keyframes gmChewSoft {
   0% {
     clip-path: inset(0);
     filter: none;
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
   }
-  22% {
+  18% {
     clip-path: polygon(
       0 0,
-      86% 0,
-      82% 10%,
-      96% 16%,
-      84% 28%,
-      100% 36%,
+      78% 0,
+      74% 8%,
+      92% 14%,
+      70% 24%,
+      96% 32%,
+      72% 44%,
+      100% 52%,
       100% 100%,
       0 100%
     );
-    filter: brightness(0.96);
-    transform: scale(0.99);
+    filter: brightness(0.94) contrast(1.05);
+    transform: scale(0.97) rotate(-1.2deg);
   }
-  55% {
+  40% {
     clip-path: polygon(
       0 0,
-      86% 0,
-      82% 10%,
-      96% 16%,
-      84% 28%,
-      100% 36%,
+      74% 0,
+      70% 10%,
+      90% 18%,
+      66% 30%,
+      94% 40%,
+      68% 52%,
+      100% 60%,
       100% 100%,
       0 100%
     );
+    transform: scale(0.955) rotate(-1.6deg);
+  }
+  70% {
+    clip-path: polygon(
+      0 0,
+      82% 0,
+      78% 8%,
+      94% 14%,
+      76% 26%,
+      100% 34%,
+      100% 100%,
+      0 100%
+    );
+    transform: scale(0.98) rotate(-0.6deg);
   }
   100% {
     clip-path: inset(0);
     filter: none;
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
   }
 }
 .gm-crumb {

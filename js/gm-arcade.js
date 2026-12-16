@@ -6,12 +6,11 @@
     return;
   }
 
-  /* TEMP: частые укусы для проверки — потом вернуть 15000–20000 */
-  const TEMP_FAST_BITES = false;
-  const BITE_GAP_MIN = TEMP_FAST_BITES ? 5000 : 15000;
-  const BITE_GAP_MAX = TEMP_FAST_BITES ? 5000 : 20000;
-  const BITE_START_MIN = TEMP_FAST_BITES ? 2000 : 8000;
-  const BITE_START_MAX = TEMP_FAST_BITES ? 4000 : 12000;
+  /* первый укус через 2–3 с, дальше рандом 5–15 с */
+  const BITE_GAP_MIN = 5000;
+  const BITE_GAP_MAX = 15000;
+  const BITE_START_MIN = 2000;
+  const BITE_START_MAX = 3000;
 
   const SIZE = 44;
   const RAIL_PAD = 14;
@@ -39,6 +38,7 @@
   let nextBiteAt = 0;
   let nextHuntAt = 0;
   let mouthTimer = 0;
+  let firstBiteDone = false;
   const cooled = new WeakMap();
 
   const navOrder = ["cases", "process", "about", "prices", "stack", "contact"];
@@ -99,8 +99,15 @@
 
   function cooledEl(el) {
     const t = cooled.get(el);
-    const coolMs = TEMP_FAST_BITES ? 3500 : 7000;
-    return t && performance.now() - t < coolMs;
+    return t && performance.now() - t < 7000;
+  }
+
+  function firstBiteTarget() {
+    return (
+      document.getElementById("gmPacFirstBite") ||
+      document.querySelector('.gm-hero a.gm-btn--red[href="#contact"]') ||
+      document.querySelector('a.gm-btn--red[href="#contact"]')
+    );
   }
 
   function visiblePrey(root) {
@@ -238,7 +245,12 @@
     if (now < busyUntil) return;
 
     if (now >= nextBiteAt) {
-      const prey = pickRandomPrey();
+      let prey = null;
+      if (!firstBiteDone) {
+        firstBiteDone = true;
+        prey = firstBiteTarget();
+      }
+      if (!prey) prey = pickRandomPrey();
       if (prey && startBite(prey)) {
         scheduleBite();
         return;
@@ -353,6 +365,7 @@
   chomp.classList.add("is-on");
   /* не перехватывает клики по кнопкам */
   chomp.style.pointerEvents = "none";
+  /* сразу после открытия — «Обсудить проект», дальше рандом 5–15 с */
   scheduleBite(rand(BITE_START_MIN, BITE_START_MAX));
   scheduleHunt(rand(14000, 20000));
   setMouthPace(false);
