@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/hud-main.css?v=5.2l06c">
+    <link rel="stylesheet" href="css/hud-main.css?v=5.2l06d">
     <!-- Yandex.Metrika counter -->
     <noscript><div><img src="https://mc.yandex.ru/watch/106920579" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
@@ -79,25 +79,27 @@
 
     <header class="gm-hero" id="hero">
       <div class="gm-hero-copy">
-        <h1>Веб-разработка, сайты, внедрение ИИ</h1>
-        <p class="lead">Закрываю полный цикл диджитал задач: боты, сервисы, автоматизация и рост в поиске — от идеи до запуска.</p>
+        <h1>
+          <span>Веб-разработка</span>
+          <span>сайты и сервисы</span>
+          <span class="gm-hero-accent">внедрение ИИ</span>
+        </h1>
+        <p class="lead">Закрываю полный цикл: боты, автоматизация и рост в поиске — от идеи до запуска.</p>
         <div class="gm-hero-actions">
-          <a class="gm-btn gm-btn--red" href="#contact" id="gmPacFirstBite">Обсудить проект</a>
-          <a class="gm-btn gm-btn--white" href="#cases">Смотреть кейсы</a>
+          <a class="gm-btn gm-btn--red gm-btn--lg" href="#contact" id="gmPacFirstBite">Обсудить проект</a>
+          <a class="gm-btn gm-btn--white gm-btn--lg" href="#cases">Смотреть кейсы</a>
         </div>
         <div class="gm-socials">
           <a href="https://t.me/t6arev" target="_blank" rel="noopener">TG</a>
           <a href="/">WEB</a>
         </div>
       </div>
-      <a class="gm-hero-stage" href="#cases" aria-label="Смотреть кейс: лендинг B2B-аутрич">
-        <img
-          src="assets/img/кейс-b2b-outreach-hero.jpg"
-          alt="Фрагмент кейса: лендинг B2B-аутрич"
-          width="960"
-          height="1200"
-          fetchpriority="high"
-        />
+      <a class="gm-hero-stage" href="#cases" aria-label="Превью кейсов — открыть раздел">
+        <div class="gm-hero-preview" aria-hidden="true">
+          <img class="gm-hero-preview__shot is-back" src="assets/img/кейс биржа.png" alt="" width="720" height="900" loading="eager" />
+          <img class="gm-hero-preview__shot is-mid" src="assets/img/КЕЙС БОТ 3.jpg" alt="" width="720" height="900" loading="eager" />
+          <img class="gm-hero-preview__shot is-front" src="assets/img/кейс-b2b-outreach-hero.jpg" alt="" width="960" height="1200" fetchpriority="high" />
+        </div>
       </a>
     </header>
 
