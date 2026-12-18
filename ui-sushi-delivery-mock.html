@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>КАДЭ · японская кухня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/sushi-delivery-mock.css?v=12" />
+</head>
+<body>
+  <main class="page" id="scrollRoot">
+    <div class="ghost-brand" aria-hidden="true">カ</div>
+
+    <div class="home-block" id="homeBlock">
+      <header class="topbar">
+        <span class="topbar__blur" aria-hidden="true">カ</span>
+        <a class="topbar__logo" href="#scrollRoot" aria-label="Кадэ">
+          <img src="assets/img/sushi-mock/doodle-ink.jpg" alt="" width="72" height="72" />
+        </a>
+        <div class="topbar__brand">кадэ</div>
+        <div class="topbar__actions">
+          <a href="#order" class="topbar__link" title="Контакты">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+            <span>карта</span>
+          </a>
+          <a href="tel:+78120000000" class="topbar__link" title="Позвонить">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1 5-2 1a12 12 0 0 0 6 6l1-2 5 1v3c0 1-1 2-2 2A16 16 0 0 1 5 5c0-1 1-2 2-2z"/></svg>
+            <span>звонок</span>
+          </a>
+          <a href="#order" class="topbar__cta">бронь</a>
+        </div>
+      </header>
+
+      <nav class="nav" aria-label="Разделы">
+        <a href="#hits">кухня</a>
+        <a href="#rooms">комнаты</a>
+        <a href="#crew">команда</a>
+        <a href="#order" class="nav__hot">
+          стол
+          <svg class="nav__mark" viewBox="0 0 78 36" aria-hidden="true">
+            <path d="M6 19c2-12 22-16 38-12 18 5 30 2 28 12-2 12-20 16-38 13C18 30 4 30 6 19Z" />
+          </svg>
+        </a>
+      </nav>
+
+      <section class="hero">
+        <div class="hero__stage">
+          <div class="hero__eyes hero__eyes--ink">
+            <img src="assets/img/sushi-mock/hero-ink.jpg" alt="" width="720" height="320" />
+            <svg class="hero__slash" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M10 22 L88 78" />
+              <path d="M78 14 L18 86" />
+            </svg>
+          </div>
+          <div class="hero__type">
+            <h1 class="hero__word">
+              <span class="hero__word-a">ка</span><span class="hero__word-b">дэ</span>
+            </h1>
+            <p class="hero__sub">японская кухня · спб</p>
+          </div>
+          <svg class="hero__scribble" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M4 38c16-30 34 18 52-12 14-24 26 16 48-6 12-12 22 10 34-2" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="mid mid--flip">
+        <div class="copy">
+          <p class="copy__eyebrow">не доставка · зал</p>
+          <h2>Рыба дня,<br />тихий зал<br />у воды</h2>
+          <p>
+            Небольшая кухня в центре города:<br />
+            свежий улов, короткая карта<br />
+            и окна на набережную.
+          </p>
+          <a class="cta" href="#hits">Смотреть кухню</a>
+          <svg class="copy__ink" viewBox="0 0 90 40" aria-hidden="true">
+            <path d="M6 26c12-22 24 14 38-8 10-16 20 12 36-4" />
+          </svg>
+        </div>
+        <div class="shots">
+          <figure class="shot shot--tilt-a">
+            <img src="assets/img/sushi-mock/sushi-ink.jpg" alt="" width="360" height="360" />
+            <svg class="mark-x" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M12 18 L86 88" />
+              <path d="M84 14 L16 90" />
+            </svg>
+          </figure>
+          <figure class="shot shot--tilt-b">
+            <img src="assets/img/sushi-mock/crane-ink.jpg" alt="" width="360" height="360" />
+            <span class="shot__tag">тушь</span>
+          </figure>
+          <svg class="mark-scribble" viewBox="0 0 100 70" aria-hidden="true">
+            <path d="M8 40c12-28 28 22 42-10 10-22 22 18 40-8" />
+            <path d="M28 52c14 10 28-6 40 6" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="block hits" id="hits">
+        <h2 class="block__title">На<br />столе</h2>
+        <ul class="hits__list">
+          <li>
+            <button type="button" class="hits__item" data-set="Улов дня">
+              <span class="hits__name">Улов дня</span>
+              <span class="hits__meta">рыба с прилавка · без запаса</span>
+              <span class="hits__price">кухня</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hits__item" data-set="Роллы дома">
+              <span class="hits__name">Роллы дома</span>
+              <span class="hits__meta">короткая линия · сезонные начинки</span>
+              <span class="hits__price">кухня</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hits__item is-marked" data-set="Саке и виски">
+              <span class="hits__name">Саке и виски</span>
+              <span class="hits__meta">десяток бутылок · без длинной витрины</span>
+              <span class="hits__price">бар</span>
+              <svg class="hits__circle" viewBox="0 0 90 40" aria-hidden="true">
+                <path d="M8 22c3-14 28-18 48-12 16 5 28 2 26 12-2 12-24 16-46 12C18 31 5 32 8 22Z" />
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hits__item" data-set="Коктейли вечера">
+              <span class="hits__name">Коктейли вечера</span>
+              <span class="hits__meta">на саке и японском виски</span>
+              <span class="hits__price">бар</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block about" id="about">
+        <h2 class="block__title">Кадэ —<br />про стол</h2>
+        <p class="about__text">
+          Имя выдумали сами: коротко и без пафоса.
+          На кухне — классика и пара авторских позиций,
+          короткая карта напитков и зал, где слышно собеседника,
+          а не соседний стол.
+        </p>
+      </section>
+
+      <section class="block rooms" id="rooms">
+        <h2 class="block__title">Три<br />комнаты</h2>
+        <div class="rooms__grid">
+          <article class="room-card">
+            <img src="assets/img/sushi-mock/plate.jpg" alt="" width="400" height="520" />
+            <div class="room-card__cap">
+              <h3>Ёри</h3>
+              <p>Угол на двоих</p>
+            </div>
+            <svg class="room-card__mark" viewBox="0 0 80 36" aria-hidden="true">
+              <path d="M6 22c4-14 28-16 46-8 14 6 24 2 20 10-4 10-26 14-44 10C14 31 3 30 6 22Z" />
+            </svg>
+          </article>
+          <article class="room-card room-card--lift">
+            <img src="assets/img/sushi-mock/box.jpg" alt="" width="400" height="520" />
+            <div class="room-card__cap">
+              <h3>Мацу</h3>
+              <p>Деловой ужин</p>
+            </div>
+          </article>
+          <article class="room-card">
+            <img src="assets/img/sushi-mock/service.jpg" alt="" width="400" height="520" />
+            <div class="room-card__cap">
+              <h3>Хана</h3>
+              <p>Особый вечер</p>
+            </div>
+            <svg class="room-card__x" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 8 L34 32" /><path d="M32 8 L8 34" />
+            </svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="bottom" id="crew">
+        <div class="side-links">
+          <a href="#crew">Кто на смене</a>
+          <a href="#order">Как найти</a>
+          <a href="#order">Написать</a>
+          <svg class="ink" viewBox="0 0 44 32" aria-hidden="true">
+            <path d="M3 20c8-16 16 14 24-8 6-16 10 12 16-2" />
+          </svg>
+        </div>
+        <div class="grid3">
+          <article class="tile">
+            <img src="assets/img/sushi-mock/team.jpg" alt="" width="260" height="360" />
+            <span class="tile__cap">Вакансии<br />на кухне</span>
+          </article>
+          <article class="tile">
+            <img src="assets/img/sushi-mock/kitchen.jpg" alt="" width="260" height="360" />
+            <span class="tile__cap">Кухня</span>
+          </article>
+          <article class="tile">
+            <img src="assets/img/sushi-mock/service.jpg" alt="" width="260" height="360" />
+            <span class="tile__cap tile__cap--red">Зал</span>
+          </article>
+          <svg class="mark-heart" viewBox="0 0 120 110" aria-hidden="true">
+            <path d="M60 92C22 66 16 40 34 24c12-10 24-4 26 8 2-12 14-18 26-8 18 16 12 42-26 68Z" />
+            <path d="M40 34c-4 12 2 26 12 34" opacity=".45" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="block services" id="services">
+        <h2 class="block__title">Рядом<br />с залом</h2>
+        <div class="svc-board">
+          <article class="svc-card svc-card--tall">
+            <h3>Тихий<br />угол</h3>
+            <p>Поздний стол без суеты — договоримся заранее.</p>
+            <svg class="svc-card__mark" viewBox="0 0 70 36" aria-hidden="true"><path d="M6 20c4-14 28-18 48-8 12 6 18 2 14 10-4 10-28 14-46 10C12 30 3 30 6 20Z"/></svg>
+          </article>
+          <article class="svc-card">
+            <h3>Набережная</h3>
+            <p>Выход к воде в пяти минутах.</p>
+          </article>
+          <article class="svc-card">
+            <h3>Парковка</h3>
+            <p>Подземный въезд с улицы.</p>
+          </article>
+          <article class="svc-card svc-card--wide">
+            <div>
+              <h3>Повод · группа</h3>
+              <p>День рождения или деловой ужин — подскажем комнату и меню.</p>
+            </div>
+            <svg class="svc-card__x" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 8 L34 32"/><path d="M32 8 L8 34"/>
+            </svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="block order" id="order">
+        <h2 class="block__title">Стол<br />на вечер</h2>
+        <p class="order__lead">Комната, дата и число гостей — подтвердим бронь в макете.</p>
+
+        <form class="book" id="orderForm">
+          <input type="hidden" name="set" id="setSelect" value="Приватный зал Хана" />
+
+          <fieldset class="book__rooms">
+            <legend>Комната</legend>
+            <div class="book__room-grid" role="radiogroup" aria-label="Комната">
+              <button type="button" class="book__room" data-room="Стол в главном зале">
+                <span class="book__room-name">Зал</span>
+                <span class="book__room-meta">окна</span>
+              </button>
+              <button type="button" class="book__room" data-room="Приватный зал Ёри">
+                <span class="book__room-name">Ёри</span>
+                <span class="book__room-meta">вдвоём</span>
+              </button>
+              <button type="button" class="book__room" data-room="Приватный зал Мацу">
+                <span class="book__room-name">Мацу</span>
+                <span class="book__room-meta">дело</span>
+              </button>
+              <button type="button" class="book__room is-on" data-room="Приватный зал Хана">
+                <span class="book__room-name">Хана</span>
+                <span class="book__room-meta">особый</span>
+                <svg class="book__room-mark" viewBox="0 0 88 44" aria-hidden="true">
+                  <path d="M8 24c3-16 30-20 52-12 16 6 28 2 26 12-2 12-26 16-50 12C18 33 5 34 8 24Z" />
+                </svg>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="book__row">
+            <label class="book__field">
+              <span>Имя</span>
+              <input name="name" type="text" autocomplete="name" placeholder="как обращаться" required />
+            </label>
+            <label class="book__field">
+              <span>Телефон</span>
+              <input name="phone" type="tel" autocomplete="tel" placeholder="+7" required />
+            </label>
+          </div>
+
+          <div class="book__row book__row--triple">
+            <label class="book__field">
+              <span>Дата</span>
+              <input name="date" type="date" required />
+            </label>
+            <label class="book__field">
+              <span>Время</span>
+              <input name="time" type="time" value="19:00" required />
+            </label>
+            <label class="book__field">
+              <span>Гостей</span>
+              <input name="guests" type="number" min="1" max="20" value="2" required />
+            </label>
+          </div>
+
+          <label class="book__field book__field--wide">
+            <span>Пожелания</span>
+            <textarea name="note" rows="2" placeholder="аллергии, повод, тихий угол…"></textarea>
+          </label>
+
+          <div class="book__submit">
+            <button type="submit">Забронировать</button>
+            <svg class="book__scribble" viewBox="0 0 90 40" aria-hidden="true">
+              <path d="M4 28c14-24 28 16 44-8 12-18 22 14 40-4" />
+            </svg>
+          </div>
+        </form>
+
+        <div class="toast" id="orderToast" role="status">Бронь принята в макете</div>
+      </section>
+
+      <footer class="topbar topbar--foot">
+        <a class="topbar__logo" href="#scrollRoot" aria-label="Кадэ">
+          <img src="assets/img/sushi-mock/doodle-ink.jpg" alt="" width="72" height="72" />
+        </a>
+        <div class="topbar__brand">кадэ</div>
+        <div class="topbar__actions">
+          <a href="#crew" class="topbar__link"><span>команда</span></a>
+          <a href="#order" class="topbar__link"><span>контакты</span></a>
+          <a href="#order" class="topbar__cta">бронь</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="js/sushi-delivery-mock.js?v=9"></script>
+</body>
+</html>

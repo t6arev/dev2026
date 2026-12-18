@@ -2,6 +2,38 @@
     const IMG = window.SITE_CONFIG.imgBase;
 
     window.caseData = {
+        lending: {
+            filter: 'sites',
+            category: 'Лендинги',
+            title: 'Продающий лендинг под заявки',
+            desc: 'Отдельная посадка: структура под оффер, живые превью работ, форма заявки и понятный путь к действию.',
+            price: 'от 10 000 ₽',
+            duration: 'около 10 дней',
+            task: 'Собрать продающий лендинг, который с первого экрана объясняет предложение и ведёт к заявке.',
+            img: IMG + 'sdvig-mock/color.jpg',
+            images: [
+                IMG + 'sdvig-mock/color.jpg',
+                IMG + 'sushi-mock/sushi-ink.jpg',
+                IMG + 'travel-mock/hero-baikal.jpg'
+            ],
+            features: [
+                'Структура под заявки',
+                'Превью кейсов на странице',
+                'Форма и частые вопросы'
+            ],
+            page: {
+                slug: 'prodajushchiy-lending',
+                hasPage: true,
+                featured: true,
+                hidePrice: false,
+                seo: {
+                    title: 'Разработка продающего лендинга под заявки — кейс · dev2026',
+                    description: 'Кейс продающего лендинга под заявки: структура, превью работ, форма и FAQ. Дизайн и вёрстка — dev2026.',
+                    keywords: 'продающий лендинг, лендинг под заявки, разработка лендинга, лендинг для бизнеса'
+                },
+                lead: 'Продающий лендинг под заявки: с первого экрана ясно, что предлагаете, кому и что нажать.'
+            }
+        },
         bot2: {
             filter: 'bots',
             category: 'Боты',
@@ -562,18 +594,24 @@
         }
     };
 
-    window.caseOrder = ['site3', 'bot2', 'site4', 'bot6', 'bot4', 'site2', 'bot7', 'bot3', 'bot5', 'bot', 'site1'];
+    window.caseOrder = ['lending', 'site3', 'bot2', 'site4', 'bot6', 'bot4', 'site2', 'bot7', 'bot3', 'bot5', 'bot', 'site1'];
+
+    /* Живой кейс на главной — A1. Остальные с hasPage ведут на «Упс». */
+    const LIVE_CASE_SLUG = 'prodajushchiy-lending';
 
     // Скрины кейсов — в assets/img/ (или assets/img/cases/bot2/ и т.д.)
     // Несколько фото: images: [IMG + 'bot2-1.jpg', IMG + 'bot2-2.jpg', ...]
-    // Страница кейса: page.slug → /cases/{slug}/
+    // Страница кейса: page.slug → /cases/{slug}/ (или /updating/ пока не готов)
     Object.keys(window.caseData).forEach((key) => {
         const entry = window.caseData[key];
         if (!entry.images || !entry.images.length) {
             entry.images = [entry.img];
         }
         if (entry.page?.hasPage && entry.page.slug) {
-            entry.page.url = '/cases/' + entry.page.slug + '/';
+            entry.page.url =
+                entry.page.slug === LIVE_CASE_SLUG
+                    ? '/cases/' + entry.page.slug + '/'
+                    : '/updating/';
         }
     });
 

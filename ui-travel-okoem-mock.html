@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>ГРЯДЁМЪ · туры из Петербурга</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/travel-okoem-mock.css?v=6" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="logo" href="#top">ГРЯДЁМЪ</a>
+    <nav class="top__nav" aria-label="Разделы">
+      <a href="#routes">маршруты</a>
+      <a href="#nye">праздники</a>
+      <a href="#near">рядом</a>
+      <a href="#about">о нас</a>
+    </nav>
+    <a class="top__phone" href="tel:+78124002018">+7 812 400-20-18</a>
+    <button type="button" class="top__cta" data-open-assist>подобрать</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="hero__kicker">из петербурга · по стране</p>
+        <h1 class="hero__title">Большие<br />маленькие<br />дороги</h1>
+        <p class="hero__lead">Как найти чудо рядом — и ещё чуть дальше.</p>
+        <p class="hero__note script">больше, чем просто отдых</p>
+        <div class="hero__actions">
+          <a class="btn btn--fill" href="#lead">хочу в путь</a>
+          <button type="button" class="btn btn--ghost" data-open-assist>6 вопросов → тур</button>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <img src="assets/img/travel-mock/hero-baikal.jpg" alt="Байкал зимой" width="1200" height="675" />
+        <span class="spark spark--1" aria-hidden="true">✦</span>
+        <span class="spark spark--2" aria-hidden="true">✦</span>
+      </div>
+    </section>
+
+    <section class="trio" aria-label="Три спутника">
+      <figure class="trio__item">
+        <div class="trio__mask"><img src="assets/img/travel-mock/trio-1.jpg" alt="Горы" /></div>
+        <figcaption>горы</figcaption>
+      </figure>
+      <figure class="trio__item">
+        <div class="trio__mask"><img src="assets/img/travel-mock/trio-2.jpg" alt="Озёра" /></div>
+        <figcaption>озёра</figcaption>
+      </figure>
+      <figure class="trio__item">
+        <div class="trio__mask"><img src="assets/img/travel-mock/trio-church.jpg" alt="Храмы" /></div>
+        <figcaption>храмы</figcaption>
+      </figure>
+    </section>
+
+    <section class="nye" id="nye">
+      <div class="sec-head">
+        <h2>Зима 2026→27</h2>
+        <p>Три разных формата праздника — на вкус и срок.</p>
+        <span class="script sec-head__script">выбирай свой темп</span>
+      </div>
+      <div class="nye__grid">
+        <article class="tour">
+          <div class="tour__media"><img src="assets/img/travel-mock/ny1.jpg" alt="" /><span class="tour__tag">автобус</span></div>
+          <h3>Свеча в Пушгорах</h3>
+          <p class="tour__meta">3 дня · с 31.12</p>
+          <p class="tour__text">Крепости, монастыри, мастер-класс.</p>
+          <p class="tour__price">от 32 900 ₽</p>
+          <button type="button" class="linkish" data-open-assist data-hint="Свеча в Пушгорах">даты</button>
+        </article>
+        <article class="tour">
+          <div class="tour__media"><img src="assets/img/travel-mock/ny2.jpg" alt="" /><span class="tour__tag">север</span></div>
+          <h3>Ночь в Архангельске</h3>
+          <p class="tour__meta">4 дня · с 31.12</p>
+          <p class="tour__text">Город, Пинега, встреча года у моря.</p>
+          <p class="tour__price">от 49 500 ₽</p>
+          <button type="button" class="linkish" data-open-assist data-hint="Ночь в Архангельске">даты</button>
+        </article>
+        <article class="tour">
+          <div class="tour__media"><img src="assets/img/travel-mock/tour-spa.jpg" alt="" /><span class="tour__tag">спа · рядом</span></div>
+          <h3>Тихий пригород</h3>
+          <p class="tour__meta">2 дня · январь</p>
+          <p class="tour__text">Спа и короткие выезды вокруг СПб.</p>
+          <p class="tour__price">от 18 500 ₽</p>
+          <button type="button" class="linkish" data-open-assist data-hint="Тихий пригород">даты</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="circle-band">
+      <div class="circle-band__orb">
+        <img src="assets/img/travel-mock/baikal.jpg" alt="Байкал" />
+      </div>
+      <div class="circle-band__copy">
+        <h2>Как едем</h2>
+        <ul class="plus-list">
+          <li><span>+</span> самолёт, поезд или автобус</li>
+          <li><span>+</span> экскурсии и берег моря</li>
+          <li><span>+</span> речные круизы</li>
+          <li><span>+</span> гастро и спа недалеко от дома</li>
+        </ul>
+        <p class="script">новые маршруты ждут</p>
+      </div>
+    </section>
+
+    <section class="routes" id="routes">
+      <div class="sec-head">
+        <h2>Куда зовём</h2>
+        <p>От привычных дорог до редких программ — по всей стране.</p>
+      </div>
+      <div class="routes__grid">
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/kazan.jpg" alt="" /><span>Казань</span><em>стык эпох</em></a>
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/karelia.jpg" alt="" /><span>Карелия</span><em>озёра и лес</em></a>
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/baikal.jpg" alt="" /><span>Байкал</span><em>большое озеро</em></a>
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/altai.jpg" alt="" /><span>Алтай</span><em>легенды</em></a>
+        <a class="place place--wide" href="#lead"><img src="assets/img/travel-mock/cliff.jpg" alt="" /><span>Северо-запад</span><em>выходные рядом</em></a>
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/ring.jpg" alt="" /><span>Золотое кольцо</span><em>кольцо маршрутов</em></a>
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/kamchatka.jpg" alt="" /><span>Камчатка</span><em>огонь и пар</em></a>
+        <a class="place" href="#lead"><img src="assets/img/travel-mock/caucasus.jpg" alt="" /><span>Кавказ</span><em>горы и море</em></a>
+      </div>
+    </section>
+
+    <section class="near" id="near">
+      <div class="sec-head">
+        <h2>Чуть за<br />границей</h2>
+        <p>Близкие страны — другой вкус, короткая дорога.</p>
+      </div>
+      <div class="near__row">
+        <article><strong>Армения</strong><span>храмы и гранаты</span></article>
+        <article><strong>Грузия</strong><span>вино и горы</span></article>
+        <article><strong>Беларусь</strong><span>замки и озёра</span></article>
+        <article><strong>Абхазия</strong><span>море и хребты</span></article>
+        <article><strong>Узбекистан</strong><span>специи и солнце</span></article>
+      </div>
+      <img class="near__shot" src="assets/img/travel-mock/abroad-hq.jpg" alt="Горы Кавказа" width="1600" height="900" />
+    </section>
+
+    <section class="venn" aria-label="Три принципа">
+      <h2>Идеальный<br />состав</h2>
+      <div class="venn__wrap">
+        <div class="venn__c venn__c--a" style="background-image:url('assets/img/travel-mock/venn-a.jpg')"><span>замедлиться</span></div>
+        <div class="venn__c venn__c--b" style="background-image:url('assets/img/travel-mock/venn-b.jpg')"><span>двигаться</span></div>
+        <div class="venn__c venn__c--c" style="background-image:url('assets/img/travel-mock/venn-c.jpg')"><span>смотреть</span></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about__text">
+        <h2>Кто мы</h2>
+        <p>
+          «ГРЯДЁМЪ» собирает туры по России из Петербурга: билеты, ночёвки, программу —
+          под ваши даты и бюджет. Любим дело и не гонимся за «как у всех».
+        </p>
+        <blockquote>
+          «Даже кто много ездит — видел лишь малую часть того, что умеет страна.»
+          <cite>Елена · основательница</cite>
+        </blockquote>
+      </div>
+      <ul class="stats">
+        <li><a href="#about"><b>О нас</b><span>кто ведёт маршруты</span></a></li>
+        <li><a href="#routes"><b>Маршруты</b><span>куда зовём</span></a></li>
+        <li><a href="#nye"><b>Праздники</b><span>зимние выезды</span></a></li>
+        <li><a href="#lead"><b>Связь</b><span>заявка и подбор</span></a></li>
+      </ul>
+    </section>
+
+    <section class="steps">
+      <h2>Как ведём<br />работу</h2>
+      <ol>
+        <li><b>01</b><div><strong>Слышим</strong><p>Звонок: даты, состав, куда тянет.</p></div></li>
+        <li><b>02</b><div><strong>Кладём варианты</strong><p>Присылаем подборку, разбираем отели и нюансы.</p></div></li>
+        <li><b>03</b><div><strong>Договор</strong><p>Онлайн или в офисе на Невском, 88.</p></div></li>
+        <li><b>04</b><div><strong>Рядом в поездке</strong><p>На связи в мессенджерах до возвращения.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="lead" id="lead">
+      <div class="lead__blob">
+        <h2>Хочу<br />в путь</h2>
+        <p>Имя и телефон — подберём под даты и кошелёк. Бесплатно.</p>
+        <form class="lead__form" id="leadForm">
+          <label><span>Имя</span><input name="name" type="text" required placeholder="как обращаться" /></label>
+          <label><span>Телефон</span><input name="phone" type="tel" required placeholder="+7" /></label>
+          <label><span>Почта</span><input name="email" type="email" placeholder="необязательно" /></label>
+          <label class="lead__check">
+            <input type="checkbox" required />
+            <span>Согласен на связь и обработку данных</span>
+          </label>
+          <button type="submit">отправить заявку</button>
+        </form>
+        <p class="lead__toast" id="leadToast" hidden>Заявка принята в макете</p>
+      </div>
+      <div class="lead__side">
+        <img src="assets/img/travel-mock/baikal.jpg" alt="Горы и озеро" />
+        <p class="script">большие перемены начинаются с короткой дороги</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand">
+      <strong>ГРЯДЁМЪ</strong>
+      <p>туры по России из Санкт-Петербурга</p>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <a href="#routes">маршруты</a>
+        <a href="#nye">праздники</a>
+        <a href="#near">рядом</a>
+      </div>
+      <div>
+        <a href="#about">о нас</a>
+        <a href="#lead">заявка</a>
+        <button type="button" data-open-assist>ассистент</button>
+      </div>
+    </div>
+    <div class="foot__contacts">
+      <a href="tel:+78124002018">+7 812 400-20-18</a>
+      <p>СПб, Невский, 88</p>
+      <div class="foot__mess">
+        <a href="#lead">Max</a>
+        <a href="#lead">TG</a>
+        <a href="#lead">VK</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- маленькое окно ассистента -->
+  <aside class="assist-win" id="assist" aria-label="Ассистент подбора">
+    <button type="button" class="assist-win__bar" id="assistToggle" aria-expanded="false">
+      <span class="assist-win__dot" aria-hidden="true">✦</span>
+      <span class="assist-win__title">Подбор тура</span>
+      <span class="assist-win__chev" aria-hidden="true">▴</span>
+    </button>
+    <div class="assist-win__body" id="assistBody" hidden>
+      <p class="assist__kicker">ассистент</p>
+      <h3 id="assistTitle">Короткий опрос</h3>
+      <p class="assist__lead" id="assistLead">6 вопросов — черновик маршрута</p>
+      <div class="assist__step" id="assistStep"></div>
+      <div class="assist__nav">
+        <button type="button" class="btn btn--ghost" id="assistBack" hidden>назад</button>
+        <button type="button" class="btn btn--fill" id="assistNext">дальше</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/travel-okoem-mock.js?v=3"></script>
+</body>
+</html>

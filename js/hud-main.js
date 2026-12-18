@@ -48,8 +48,8 @@
 
   mountIcons();
 
-  /* site3 — несколько отдельных картинок; site2 — один широкий кейс */
-  const preferred = ["site3", "site2"];
+  /* lending (A1) первым; дальше витрина с hasPage */
+  const preferred = ["lending", "site3", "site2"];
   const base = (window.caseOrder || []).filter((id) => {
     const p = window.caseData?.[id]?.page;
     return Boolean(p?.hasPage && p.url);
@@ -95,6 +95,9 @@
               )
               .join("")}</div>`
           : "";
+      const pageUrl = d.page?.url || "#";
+      const ctaLabel =
+        d.page?.slug === "prodajushchiy-lending" ? "Смотреть кейс →" : "Открыть →";
       feature.innerHTML = `
         <div class="gm-feature__inner">
           <div class="media media--solo">
@@ -108,6 +111,7 @@
             <h3>${d.title}</h3>
             <p>${d.desc || ""}</p>
             <div class="gm-tags">${tags.map((t) => `<span class="gm-tag">${t}</span>`).join("")}</div>
+            <a class="gm-btn gm-btn--red gm-feature__cta" href="${pageUrl}">${ctaLabel}</a>
           </div>
         </div>
       `;
