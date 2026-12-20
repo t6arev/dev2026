@@ -52,13 +52,6 @@
       border-right: 2px solid var(--ink);
       background: #fff;
     }
-    .hint {
-      margin: 0;
-      padding: 10px 16px;
-      font-size: 0.85rem;
-      color: #5c5c5c;
-      text-align: center;
-    }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
 </head>
@@ -67,15 +60,16 @@
     <strong id="title">Макет</strong>
     <a href="javascript:window.close()">Закрыть</a>
   </header>
-  <p class="hint">Картинка всего сайта одним макетом — чтобы видеть компоновку блоков</p>
   <img class="shot" id="shot" alt="Превью сайта целиком" />
   <script>
     const q = new URLSearchParams(location.search);
-    const img = q.get("img") || "";
+    let img = q.get("img") || "";
+    const ver = q.get("v");
     const title = q.get("title") || "Макет";
     document.getElementById("title").textContent = title;
     document.title = title + " · макет";
     const shot = document.getElementById("shot");
+    if (img && ver && img.indexOf("?") === -1) img += "?v=" + ver;
     if (img) shot.src = img;
     else shot.alt = "Нет картинки";
   </script>

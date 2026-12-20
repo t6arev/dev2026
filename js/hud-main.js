@@ -357,12 +357,8 @@
     }
     if (busy) return;
     busy = true;
-    feature.classList.add("is-swap");
-    window.setTimeout(() => {
-      paint();
-      feature.classList.remove("is-swap");
-      busy = false;
-    }, 180);
+    paint();
+    busy = false;
   }
 
   function renderSide() {
@@ -401,6 +397,12 @@
 
   renderSide();
   renderFeature(0, false);
+  order.forEach((id) => {
+    const src = imgsOf(window.caseData[id] || {})[0];
+    if (!src) return;
+    const img = new Image();
+    img.src = src;
+  });
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

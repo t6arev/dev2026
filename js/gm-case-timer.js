@@ -107,15 +107,6 @@
     }
   });
 
-  canvas.addEventListener("click", () => {
-    if (aside?.hidden) return;
-    left = TOTAL;
-    running = true;
-    pausedByHide = false;
-    doneFired = false;
-    last = performance.now();
-  });
-
   draw(size);
   raf = requestAnimationFrame(loop);
 })();

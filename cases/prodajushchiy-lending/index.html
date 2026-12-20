@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/hud-case-a1-game-lab.css?v=27" />
+  <link rel="stylesheet" href="../../css/hud-case-a1-game-lab.css?v=30" />
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -43,7 +43,7 @@
       <a class="gm-nav-map__node" href="#contact"><i></i><span>Написать</span></a>
       <a class="gm-nav-map__node is-boss" href="#partners"><i></i><span>Партнёрам</span></a>
     </div>
-    <a class="gm-btn gm-btn--red" href="#contact"><span class="gm-btn__full">Обсудить проект →</span><span class="gm-btn__short">Обсудить →</span></a>
+    <a class="gm-btn gm-btn--red" href="https://t.me/t6arev" target="_blank" rel="noopener"><span class="gm-btn__full">Обсудить проект →</span><span class="gm-btn__short">Обсудить →</span></a>
   </nav>
 
   <div class="g-rail">
@@ -103,7 +103,7 @@
           >
             <div class="g-stage__port">
               <div class="g-stage__mover">
-                <iframe class="g-stage__iframe" title="Сдвиг" tabindex="-1" loading="lazy"></iframe>
+                <iframe class="g-stage__iframe is-on" title="Сдвиг" tabindex="-1" loading="lazy"></iframe>
               </div>
               <span class="g-stage__fade"></span>
               <span class="g-stage__niche">мероприятия</span>
@@ -131,7 +131,7 @@
               <span class="g-side__shot"><img src="../../assets/img/travel-mock/hero-baikal.jpg" alt="" loading="lazy" decoding="async" width="400" height="240" /></span>
               <strong>Туры</strong>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-src="../../ui-buh-svod-mock.html?v=33" data-name="СВОД" data-niche="бухгалтерия" data-preview="../../case-full-preview.html?img=assets/img/case-previews/svod-full.jpg&amp;title=%D0%A1%D0%92%D0%9E%D0%94">
+            <button type="button" role="tab" aria-selected="false" data-src="../../ui-buh-svod-mock.html?v=33" data-name="СВОД" data-niche="бухгалтерия" data-preview="../../case-full-preview.html?img=assets/img/case-previews/svod-full.jpg&amp;v=2&amp;title=%D0%A1%D0%92%D0%9E%D0%94">
               <span class="g-side__shot"><img src="../../assets/img/svod-mock/office-bg.jpg" alt="" loading="lazy" decoding="async" width="400" height="240" /></span>
               <strong>Бухгалтерия</strong>
             </button>
@@ -226,35 +226,25 @@
 
       <section class="wrap g-level" id="faq">
         <h2 class="g-title g-title--wide">Частые вопросы</h2>
-        <p class="g-faq__lead">Коротко про деньги, сроки и то, чем это не «ещё один конструктор».</p>
+        <p class="g-faq__lead">Коротко про старт, правки и самостоятельную сборку.</p>
         <div class="g-faq">
           <details class="g-faq__item" open>
-            <summary><span class="g-faq__num">01</span><span>Чем это лучше Тильды?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>Не набор готовых блоков «как у всех». Делаю структуру и визуал под ваш оффер: с первого экрана ясно, что предлагаете, кому и что нажать.</p>
+            <summary><span class="g-faq__num">01</span><span>Что нужно от меня для начала работ?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
+            <p>Достаточно рассказать, чем занимаетесь, для чего нужен сайт и какую задачу он решает.</p>
           </details>
           <details class="g-faq__item">
-            <summary><span class="g-faq__num">02</span><span>Сколько стоит?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>Лендинг для портфолио — от 10 000 ₽. Для компании — от 20 000 ₽. Точную вилку скажу после короткого брифа: ниша, цель, что уже есть.</p>
+            <summary><span class="g-faq__num">02</span><span>Сколько правок входит?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
+            <p>Сначала согласуем структуру и визуальную концепцию, затем последовательно доведём сайт до готового результата. Правки по текстам, композиции и отдельным блокам учитываем в процессе. Полная смена согласованной концепции или добавление нового функционала оцениваются отдельно.</p>
           </details>
           <details class="g-faq__item">
-            <summary><span class="g-faq__num">03</span><span>За сколько сделаете?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>В среднем около 10 дней от договора до рабочего сайта. Если много правок или сложные интеграции — срок сдвинется, заранее скажу.</p>
+            <summary><span class="g-faq__num">03</span><span>Почему не конструктор?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
+            <p>Конструкторы удобны для самостоятельной сборки, но имеют свои ограничения: регулярная оплата платформы, зависимость от её возможностей, ограничения в индивидуальном дизайне и нестандартном функционале. По мере развития проекта доработки могут становиться сложнее, а перенос на другую платформу — требовать фактически новой разработки.</p>
+            <p>Работая со мной, вы получаете не просто сайт под свою задачу, но и экспертизу, насмотренность на сотнях лендингов и экономию времени на экспериментах. Вместо того чтобы самостоятельно разбираться во всём, вы получаете продуманное, работающее решение под ключ.</p>
+            <p>Впрочем, попробовать сделать сайт самостоятельно тоже вполне разумный вариант 😊</p>
           </details>
           <details class="g-faq__item">
-            <summary><span class="g-faq__num">04</span><span>Что нужно от меня?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>Суть предложения, для кого сайт и примеры конкурентов. Тексты и фото можно собрать вместе — не обязательно приносить всё готовым.</p>
-          </details>
-          <details class="g-faq__item">
-            <summary><span class="g-faq__num">05</span><span>Сколько правок входит?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>Согласуем концепт, потом доводим до запуска. Мелкие правки по тексту и блокам — в работе. Перерисовка «с нуля после финала» — отдельно.</p>
-          </details>
-          <details class="g-faq__item">
-            <summary><span class="g-faq__num">06</span><span>Можно ли править самим потом?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>Да. Админ-панель и другие допы подключаю отдельно, если нужно менять тексты и картинки без разработчика.</p>
-          </details>
-          <details class="g-faq__item">
-            <summary><span class="g-faq__num">07</span><span>Что будет после заявки?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
-            <p>Отвечу сам, обычно в тот же день: уточню задачу, предложу формат и ориентир по срокам и цене — без автоответов и «отдела продаж».</p>
+            <summary><span class="g-faq__num">04</span><span>Можно ли будет редактировать сайт самостоятельно?</span><span class="g-faq__mark" aria-hidden="true"></span></summary>
+            <p>Да. При необходимости подключу административную панель, через которую можно самостоятельно менять тексты, изображения и другие материалы. Это дополнительная возможность, которую можно предусмотреть при разработке.</p>
           </details>
         </div>
       </section>
@@ -309,29 +299,85 @@
     </div>
 
     <aside class="g-timer g-timer--sticky" id="timerAside" aria-label="Таймер 60 секунд">
-      <div class="g-timer__fig" title="Клик — заново">
+      <div class="g-timer__fig">
         <canvas id="gTimerRing" width="280" height="280" aria-hidden="true"></canvas>
         <p class="g-timer__num" id="gTimerNum">60</p>
       </div>
     </aside>
   </div>
 
-  <!-- интерактивный просмотр кейса -->
+  <div class="g-nudge-modal" id="timerNudge" hidden>
+    <div class="g-nudge-modal__card" role="dialog" aria-modal="true" aria-labelledby="timerNudgeTitle" aria-describedby="timerNudgeText">
+      <button type="button" class="g-nudge__x" id="timerNudgeClose" aria-label="Закрыть">×</button>
+      <p class="g-nudge__title" id="timerNudgeTitle">Всё ещё не убедил?</p>
+      <p class="g-nudge__text" id="timerNudgeText">Может, в созвоне или переписке я смогу дать больше информации.</p>
+      <a class="btn btn--red" href="#contact" id="timerNudgeCta">Написать мне →</a>
+    </div>
+  </div>
+
   <script>
     (function () {
       const timerAside = document.getElementById("timerAside");
       const rail = document.querySelector(".g-rail");
+      const modal = document.getElementById("timerNudge");
+      const closeBtn = document.getElementById("timerNudgeClose");
+      const cta = document.getElementById("timerNudgeCta");
+      let lastFocus = null;
+
       function hideTimer() {
         if (timerAside) timerAside.hidden = true;
         if (rail) rail.classList.add("is-timer-gone");
       }
-      window.addEventListener("a1-timer-done", hideTimer);
+
+      function closeNudge() {
+        if (!modal || modal.hidden) return;
+        modal.classList.remove("is-on");
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        hideTimer();
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      function openNudge() {
+        if (!modal) {
+          hideTimer();
+          return;
+        }
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        modal.classList.add("is-on");
+        document.body.style.overflow = "hidden";
+        if (closeBtn) closeBtn.focus();
+      }
+
+      window.addEventListener("a1-timer-done", openNudge);
+      closeBtn?.addEventListener("click", closeNudge);
+      cta?.addEventListener("click", closeNudge);
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeNudge();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!modal || modal.hidden) return;
+        if (e.key === "Escape") {
+          closeNudge();
+          return;
+        }
+        if (e.key !== "Tab") return;
+        const focusable = [closeBtn, cta].filter(Boolean);
+        if (!focusable.length) return;
+        const i = focusable.indexOf(document.activeElement);
+        e.preventDefault();
+        const next = e.shiftKey
+          ? focusable[(i <= 0 ? focusable.length : i) - 1]
+          : focusable[(i + 1) % focusable.length];
+        next.focus();
+      });
     })();
   </script>
   <script src="../../js/config.js"></script>
   <script src="../../js/leads.js?v=l01"></script>
-  <script src="../../js/gm-case-timer.js?v=6"></script>
+  <script src="../../js/gm-case-timer.js?v=7"></script>
   <script src="../../js/gm-a1-scroll-fx.js?v=4"></script>
-  <script src="../../js/gm-a1-case-gallery.js?v=7"></script>
+  <script src="../../js/gm-a1-case-gallery.js?v=8"></script>
 </body>
 </html>

@@ -277,7 +277,7 @@ img { max-width: 100%; display: block; }
   box-shadow: 6px 6px 0 var(--ink);
   display: grid;
   place-items: center;
-  cursor: pointer;
+  cursor: default;
 }
 .g-timer__fig canvas {
   width: 86% !important;
@@ -783,6 +783,12 @@ img { max-width: 100%; display: block; }
   border: 0;
   background: #fff;
   pointer-events: none;
+}
+.g-stage__iframe:not(.is-on) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
 }
 .g-stage__fade {
   position: absolute;
@@ -1343,14 +1349,21 @@ img { max-width: 100%; display: block; }
 }
 .g-nudge__x {
   position: absolute;
-  top: 10px;
-  right: 12px;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
   color: var(--ink);
+}
+.g-nudge__x:focus-visible,
+.g-nudge-modal .btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 .g-nudge__title {
   margin: 0 0 12px;
@@ -1645,7 +1658,6 @@ img { max-width: 100%; display: block; }
 }
 #process,
 #price,
-#contact,
 #partners {
   content-visibility: auto;
   contain-intrinsic-size: 800px;
@@ -1794,11 +1806,14 @@ img { max-width: 100%; display: block; }
 .g-faq__item:not([open]) .g-faq__mark::before { content: "+"; }
 .g-faq__item p {
   margin: 0;
-  padding: 0 18px 18px 56px;
+  padding: 0 18px 12px 56px;
   color: var(--muted);
   font-size: 1.02rem;
   line-height: 1.5;
-  max-width: 54ch;
+  max-width: 62ch;
+}
+.g-faq__item p:last-child {
+  padding-bottom: 18px;
 }
 .g-faq__lead {
   margin: 10px 0 0;
@@ -2035,5 +2050,9 @@ img { max-width: 100%; display: block; }
   .g-guillotine span {
     clip-path: none;
     transform: none;
+  }
+  .g-nudge-modal,
+  .g-nudge-modal__card {
+    transition: none;
   }
 }
