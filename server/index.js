@@ -93,17 +93,17 @@ function validateLead(body) {
     if (!body.channel || !['telegram', 'phone', 'email'].includes(body.channel)) {
         errors.push('Выберите способ связи');
     }
-    if (!body.contact || body.contact.trim().length < 3) {
-        errors.push('Укажите контактные данные');
-    }
-    if (body.channel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.contact.trim())) {
-        errors.push('Некорректный email');
-    }
-    if (body.channel === 'phone' && !/^[\d\s+\-()]{7,20}$/.test(body.contact.trim())) {
-        errors.push('Некорректный номер телефона');
-    }
-    if (body.channel === 'telegram' && body.contact.trim().length < 3) {
-        errors.push('Укажите @username или ссылку Telegram');
+    const contact = (body.contact || '').trim();
+    if (contact) {
+        if (body.channel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+            errors.push('Некорректный email');
+        }
+        if (body.channel === 'phone' && !/^[\d\s+\-()]{7,20}$/.test(contact)) {
+            errors.push('Некорректный номер телефона');
+        }
+        if (body.channel === 'telegram' && contact.length < 3) {
+            errors.push('Укажите @username или ссылку Telegram');
+        }
     }
     return { errors, spam: false };
 }
@@ -144,7 +144,7 @@ app.post('/api/leads', limiter, async (req, res) => {
         hasTz: body.hasTz || null,
         name: body.name.trim(),
         channel: channelLabels[body.channel] || body.channel,
-        contact: body.contact.trim()
+        contact: (body.contact || '').trim() || 'не указан'
     };
 
     let telegramOk = false;

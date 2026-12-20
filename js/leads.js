@@ -28,7 +28,7 @@ function buildLeadText(data) {
         `Источник: ${data.source || 'сайт'}`,
         `Имя: ${data.name || '—'}`,
         `Канал: ${CHANNEL_LABELS[data.channel] || data.channel || '—'}`,
-        `Контакт: ${data.contact || '—'}`
+        `Контакт: ${data.contact || 'не указан'}`
     ];
 
     if (data.task) lines.push(`Задача: ${data.task}`);
@@ -117,7 +117,7 @@ async function submitLead(data) {
 
 function validateContact(channel, value) {
     if (!channel) return 'Выберите способ связи';
-    if (!value || !value.trim()) return 'Заполните контактные данные';
+    if (!value || !value.trim()) return null;
     if (!VALIDATORS[channel](value)) {
         if (channel === 'email') return 'Некорректный email';
         if (channel === 'phone') return 'Некорректный номер телефона';
@@ -429,7 +429,7 @@ function ensureFloatWidget() {
                         <input type="hidden" name="channel" value="telegram">
                     </div>
                     <div class="field">
-                        <input type="text" class="contact-value-input" name="contact" placeholder="@username или t.me/..." required>
+                        <input type="text" class="contact-value-input" name="contact" placeholder="@username или t.me/...">
                     </div>
                     <label class="ui-a-check consent-wrap">
                         <input type="checkbox" name="pdn" required>
