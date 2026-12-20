@@ -1,14 +1,14 @@
-/* Окоём — стиль «больших маленьких путешествий», не копия рефа */
+/* Грядёмъ — крем, сирень, рукопись. v7 */
 
 :root {
-  --ink: #1c2430;
-  --muted: #5a6270;
-  --cream: #f3ebe3;
-  --lilac: #c9b8d4;
-  --plum: #6b4f7a;
-  --teal: #2f5a5a;
-  --moon: #e8d5c4;
-  --paper: #efe6dc;
+  --ink: #171e28;
+  --muted: #556070;
+  --cream: #f5ece3;
+  --lilac: #d2c0db;
+  --plum: #5a3f68;
+  --teal: #2a5252;
+  --moon: #ead7c6;
+  --paper: #f0e6db;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", system-ui, sans-serif;
   --font-script: "Caveat", cursive;
@@ -29,9 +29,10 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   background:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(201, 184, 212, 0.45), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(47, 90, 90, 0.12), transparent 50%),
-    linear-gradient(180deg, #ebe2d8 0%, var(--cream) 40%, #e7ddd4 100%);
+    radial-gradient(ellipse 90% 55% at 8% -8%, rgba(210, 192, 219, 0.58), transparent 58%),
+    radial-gradient(ellipse 55% 42% at 100% 18%, rgba(42, 82, 82, 0.16), transparent 52%),
+    radial-gradient(ellipse 40% 30% at 70% 90%, rgba(90, 63, 104, 0.08), transparent 60%),
+    linear-gradient(180deg, #ebe1d6 0%, var(--cream) 42%, #e6dbd1 100%);
   min-height: 100vh;
 }
 
@@ -75,9 +76,9 @@ a {
 
 .script {
   font-family: var(--font-script);
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   color: var(--plum);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* top */
@@ -198,10 +199,10 @@ a {
 .hero__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 5.4rem);
-  line-height: 0.92;
+  font-size: clamp(3.2rem, 7.4vw, 5.8rem);
+  line-height: 0.9;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .hero__lead {
@@ -223,10 +224,12 @@ a {
 
 .hero__visual {
   position: relative;
-  border-radius: 28px 120px 28px 80px;
+  border-radius: 32px 140px 28px 96px;
   overflow: hidden;
-  min-height: 340px;
-  box-shadow: 0 30px 60px rgba(60, 40, 70, 0.18);
+  min-height: 360px;
+  box-shadow:
+    0 28px 50px rgba(60, 40, 70, 0.16),
+    0 0 0 1px rgba(90, 63, 104, 0.12);
 }
 
 .hero__visual img {

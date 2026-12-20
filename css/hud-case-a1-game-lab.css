@@ -765,19 +765,20 @@ img { max-width: 100%; display: block; }
   height: min(62vh, 540px);
   overflow: hidden;
   background: #0a0a0a;
-  contain: layout paint;
+  /* без contain:paint — большие iframe иначе иногда чернеют при transform */
 }
 .g-stage__mover {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 1024px;
   pointer-events: none;
   will-change: transform;
+  transform-origin: 0 0;
 }
 .g-stage__iframe {
   display: block;
-  width: 100%;
+  width: 1024px;
   height: 2400px;
   border: 0;
   background: #fff;

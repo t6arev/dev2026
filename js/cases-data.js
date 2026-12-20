@@ -14,7 +14,8 @@
             images: [
                 IMG + 'sdvig-mock/color.jpg',
                 IMG + 'sushi-mock/sushi-ink.jpg',
-                IMG + 'travel-mock/hero-baikal.jpg'
+                IMG + 'travel-mock/hero-baikal.jpg',
+                IMG + 'svod-mock/office-bg.jpg'
             ],
             features: [
                 'Структура под заявки',
@@ -32,7 +33,10 @@
                     keywords: 'продающий лендинг, лендинг под заявки, разработка лендинга, лендинг для бизнеса'
                 },
                 lead: 'Продающий лендинг под заявки: с первого экрана ясно, что предлагаете, кому и что нажать.'
-            }
+            },
+            /* на главной в окне превью — живой мок «Сдвиг», не фото */
+            previewMock: 'ui-event-sdvig-mock.html?v=11',
+            previewLabel: 'Сдвиг'
         },
         bot2: {
             filter: 'bots',

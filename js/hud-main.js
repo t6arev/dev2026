@@ -48,16 +48,17 @@
 
   mountIcons();
 
-  /* lending (A1) первым; дальше витрина с hasPage */
-  const preferred = ["lending", "site3", "site2"];
+  /* lending (A1) первым; на главной только 4 — иначе мини уезжают ниже премьеры */
+  const preferred = ["lending", "site3", "site2", "bot2"];
   const base = (window.caseOrder || []).filter((id) => {
     const p = window.caseData?.[id]?.page;
     return Boolean(p?.hasPage && p.url);
   });
-  const order = [
+  const orderFull = [
     ...preferred.filter((id) => base.includes(id)),
     ...base.filter((id) => !preferred.includes(id)),
   ];
+  const order = orderFull.slice(0, 4);
 
   const feature = document.getElementById("gmFeature");
   const side = document.getElementById("gmSide");
@@ -66,8 +67,72 @@
   const nextBtn = document.getElementById("gmNext");
   let index = 0;
   let busy = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const IMG_VER = "sharp3";
+  /* спокойный проезд до конца (~70–80 сек в одну сторону на длинных макетах) */
+  const CRAWL_SPEED = 0.32;
+  const CRAWL_ONE_WAY_SEC = 75;
+
+  const LAYOUT_W = 1024;
+  const IFRAME_H_CAP = 3600;
+
+  function freezeIframeViewport(doc, vh) {
+    if (!doc) return;
+    const viewH = Math.max(320, Math.round(vh || 640));
+    const hero = doc.querySelector(".hero, .hx-hero, .screen, .frame-hero");
+    let lockHero = false;
+    if (hero) {
+      const ih = doc.documentElement.clientHeight || viewH;
+      lockHero = hero.offsetHeight >= ih * 0.72;
+    }
+    let style = doc.querySelector("style[data-gallery-vh]");
+    if (!style) {
+      style = doc.createElement("style");
+      style.setAttribute("data-gallery-vh", "1");
+      (doc.head || doc.documentElement).appendChild(style);
+    }
+    style.textContent =
+      "html,body{height:auto!important;min-height:0!important;}" +
+      ".grain,.spine{position:absolute!important;}" +
+      (lockHero
+        ? ".hero,.hero__bg,.hero__veil,.hx-hero,.screen,.frame-hero{" +
+          "min-height:" + viewH + "px!important;" +
+          "height:" + viewH + "px!important;" +
+          "max-height:" + viewH + "px!important;" +
+          "}"
+        : "");
+    doc.documentElement.dataset.galleryVh = "1";
+  }
+
+  function fitHomeStage() {
+    const port = feature?.querySelector("[data-stage-port]");
+    const iframe = feature?.querySelector("[data-stage-iframe]");
+    const mover = feature?.querySelector("[data-stage-mover]");
+    if (!port || !mover) return 1;
+    if (!iframe) {
+      stageState.scale = 1;
+      mover.style.width = "";
+      mover.style.transformOrigin = "";
+      return 1;
+    }
+    const portW = port.clientWidth || 1;
+    const layoutW = Math.max(portW, LAYOUT_W);
+    const scale = portW / layoutW;
+    stageState.scale = scale;
+    iframe.style.width = `${layoutW}px`;
+    mover.style.width = `${layoutW}px`;
+    mover.style.transformOrigin = "0 0";
+    return scale;
+  }
+
+  function homeViewH() {
+    const port = feature?.querySelector("[data-stage-port]");
+    const portH = port?.clientHeight || 1;
+    const scale = stageState.scale || 1;
+    return Math.max(1, portH / scale);
+  }
+
   const imgsOf = (d) => {
     const list = (d.images && d.images.length ? d.images : [d.img]).filter(Boolean);
     return list.slice(0, 3).map((src) => {
@@ -76,58 +141,213 @@
     });
   };
 
+  const stageState = {
+    y: 0,
+    dir: 1,
+    max: 0,
+    tick: 0,
+    live: false,
+    raf: 0,
+    scale: 1,
+  };
+
+  function stopStageCrawl() {
+    stageState.live = false;
+    if (stageState.raf) {
+      cancelAnimationFrame(stageState.raf);
+      stageState.raf = 0;
+    }
+  }
+
+  function applyStageY() {
+    const mover = feature?.querySelector("[data-stage-mover]");
+    if (!mover) return;
+    const s = stageState.scale || 1;
+    mover.style.transform = `scale(${s}) translate3d(0, ${-stageState.y}px, 0)`;
+  }
+
+  function measureStage() {
+    if (!feature) return 0;
+    const port = feature.querySelector("[data-stage-port]");
+    const iframe = feature.querySelector("[data-stage-iframe]");
+    const img = feature.querySelector("[data-stage-img]");
+    if (!port) return 0;
+    const portH = port.clientHeight || 1;
+
+    if (iframe) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc) return stageState.max;
+        fitHomeStage();
+        const viewH = homeViewH();
+        const probe = Math.max(viewH, 640);
+        iframe.style.height = `${probe}px`;
+        void (doc.body && doc.body.offsetHeight);
+        freezeIframeViewport(doc, viewH);
+        const sh = Math.max(
+          doc.documentElement?.scrollHeight || 0,
+          doc.body?.scrollHeight || 0
+        );
+        const capped = Math.min(Math.max(sh, viewH + 80), IFRAME_H_CAP);
+        iframe.style.height = `${capped}px`;
+        stageState.max = Math.max(0, capped - viewH);
+        if (stageState.y > stageState.max) stageState.y = stageState.max;
+        applyStageY();
+        return stageState.max;
+      } catch (_) {
+        return stageState.max;
+      }
+    }
+
+    if (img) {
+      fitHomeStage();
+      const h = img.getBoundingClientRect().height || img.naturalHeight || 0;
+      stageState.max = Math.max(0, h - portH);
+      if (stageState.y > stageState.max) stageState.y = stageState.max;
+      applyStageY();
+      return stageState.max;
+    }
+    return 0;
+  }
+
+  function tickStage() {
+    if (!stageState.live || reduceMotion) return;
+    stageState.tick += 1;
+    if (!stageState.max || stageState.tick % 90 === 0) measureStage();
+    const max = stageState.max || 0;
+    if (stageState.y > max) stageState.y = max;
+    if (max < 40) {
+      stageState.raf = requestAnimationFrame(tickStage);
+      return;
+    }
+    const step = Math.max(CRAWL_SPEED, max / (CRAWL_ONE_WAY_SEC * 60));
+    stageState.y += step * stageState.dir;
+    if (stageState.y >= max) {
+      stageState.y = max;
+      stageState.dir = -1;
+    } else if (stageState.y <= 0) {
+      stageState.y = 0;
+      stageState.dir = 1;
+    }
+    applyStageY();
+    stageState.raf = requestAnimationFrame(tickStage);
+  }
+
+  function startStageCrawl() {
+    stopStageCrawl();
+    if (reduceMotion) return;
+    if (stageState.inView === false) return;
+    stageState.live = true;
+    stageState.raf = requestAnimationFrame(tickStage);
+  }
+
+  if (feature && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          stageState.inView = en.isIntersecting;
+          if (en.isIntersecting) startStageCrawl();
+          else stopStageCrawl();
+        });
+      },
+      { threshold: 0.2, rootMargin: "40px 0px" }
+    );
+    io.observe(feature);
+  } else {
+    stageState.inView = true;
+  }
+
+  function bindStageMedia() {
+    const iframe = feature?.querySelector("[data-stage-iframe]");
+    const img = feature?.querySelector("[data-stage-img]");
+    stageState.y = 0;
+    stageState.dir = 1;
+    stageState.max = 0;
+    stageState.tick = 0;
+    applyStageY();
+
+    if (iframe) {
+      const onReady = () => {
+        try {
+          const doc = iframe.contentDocument;
+          if (doc?.documentElement) {
+            doc.documentElement.style.scrollBehavior = "auto";
+            doc.documentElement.style.overflow = "hidden";
+          }
+          if (doc?.body) {
+            doc.body.style.overflow = "hidden";
+            doc.body.style.height = "auto";
+            doc.body.style.minHeight = "0";
+          }
+          fitHomeStage();
+          freezeIframeViewport(doc, homeViewH());
+          doc?.querySelectorAll("[data-reveal]").forEach((el) => {
+            el.classList.add("is-in");
+          });
+        } catch (_) {}
+        measureStage();
+        setTimeout(measureStage, 400);
+        setTimeout(measureStage, 1200);
+        startStageCrawl();
+      };
+      iframe.addEventListener("load", onReady, { once: true });
+      try {
+        if (
+          iframe.contentDocument &&
+          iframe.contentDocument.readyState === "complete" &&
+          iframe.src &&
+          iframe.src.indexOf("about:blank") === -1
+        ) {
+          setTimeout(onReady, 0);
+        }
+      } catch (_) {}
+      return;
+    }
+
+    if (img) {
+      const go = () => {
+        measureStage();
+        startStageCrawl();
+      };
+      if (img.complete) go();
+      else img.addEventListener("load", go, { once: true });
+    }
+  }
+
   function renderFeature(i, animate) {
     if (!feature || !order.length || !window.caseData) return;
     const d = window.caseData[order[i]];
     if (!d) return;
 
     const paint = () => {
-      const tags = (d.features || []).slice(0, 3);
+      stopStageCrawl();
       const cat = d.category || "Кейс";
       const imgs = imgsOf(d);
-      /* одна крупная картинка целиком + мини снизу, без узких полосок */
-      const thumbs =
-        imgs.length > 1
-          ? `<div class="media-thumbs" role="tablist" aria-label="Скрины кейса">${imgs
-              .map(
-                (src, si) =>
-                  `<button type="button" class="media-thumb${si === 0 ? " is-on" : ""}" data-shot="${si}" aria-label="Скрин ${si + 1}"><img src="${src}" alt="" /></button>`
-              )
-              .join("")}</div>`
-          : "";
       const pageUrl = d.page?.url || "#";
       const ctaLabel =
         d.page?.slug === "prodajushchiy-lending" ? "Смотреть кейс →" : "Открыть →";
+      const mock = d.previewMock;
+      const titleOnStage = d.previewLabel || d.title;
+      const media = mock
+        ? `<div class="gm-stage__mover" data-stage-mover>
+             <iframe class="gm-stage__iframe" data-stage-iframe title="${titleOnStage}" src="${mock}" loading="eager" tabindex="-1"></iframe>
+           </div>`
+        : `<div class="gm-stage__mover" data-stage-mover>
+             <img class="gm-stage__img" data-stage-img src="${imgs[0]}" alt="${d.title}" decoding="async" fetchpriority="high" />
+           </div>`;
+
       feature.innerHTML = `
-        <div class="gm-feature__inner">
-          <div class="media media--solo">
-            <figure class="media-main">
-              <img src="${imgs[0]}" alt="${d.title}" width="1600" height="750" decoding="async" fetchpriority="high" data-main />
-            </figure>
-            ${thumbs}
-          </div>
-          <div class="body">
-            <div class="cat">${cat}</div>
-            <h3>${d.title}</h3>
-            <p>${d.desc || ""}</p>
-            <div class="gm-tags">${tags.map((t) => `<span class="gm-tag">${t}</span>`).join("")}</div>
-            <a class="gm-btn gm-btn--red gm-feature__cta" href="${pageUrl}">${ctaLabel}</a>
-          </div>
-        </div>
+        <div class="gm-stage__port" data-stage-port>${media}</div>
+        <div class="gm-stage__fade" aria-hidden="true"></div>
+        <span class="gm-stage__niche">${cat}</span>
+        <p class="gm-stage__name">${titleOnStage}</p>
+        <a class="gm-stage__cta" href="${pageUrl}">${ctaLabel}</a>
       `;
-      const mainImg = feature.querySelector("[data-main]");
-      feature.querySelectorAll(".media-thumb").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const si = Number(btn.dataset.shot) || 0;
-          if (mainImg && imgs[si]) mainImg.src = imgs[si];
-          feature.querySelectorAll(".media-thumb").forEach((b) => b.classList.toggle("is-on", b === btn));
-        });
-      });
+      bindStageMedia();
       if (countEl) countEl.textContent = `${i + 1} / ${order.length}`;
-      side?.querySelectorAll(".gm-mission-item").forEach((btn, bi) => {
+      side?.querySelectorAll(".gm-mission-shot").forEach((btn, bi) => {
         btn.classList.toggle("is-active", bi === i);
+        btn.setAttribute("aria-selected", bi === i ? "true" : "false");
       });
     };
 
@@ -142,7 +362,7 @@
       paint();
       feature.classList.remove("is-swap");
       busy = false;
-    }, 200);
+    }, 180);
   }
 
   function renderSide() {
@@ -150,11 +370,15 @@
     side.innerHTML = order
       .map((id, i) => {
         const d = window.caseData[id];
-        const short = d.title.length > 52 ? d.title.slice(0, 50) + "…" : d.title;
-        return `<button type="button" class="gm-mission-item${i === 0 ? " is-active" : ""}" data-i="${i}">${short}</button>`;
+        const shot = imgsOf(d)[0];
+        const label = d.category || "Кейс";
+        return `<button type="button" class="gm-mission-shot${i === 0 ? " is-active" : ""}" data-i="${i}" role="tab" aria-selected="${i === 0 ? "true" : "false"}">
+          <span class="gm-mission-shot__img"><img src="${shot}" alt="" loading="lazy" decoding="async" /></span>
+          <strong>${label}</strong>
+        </button>`;
       })
       .join("");
-    side.querySelectorAll(".gm-mission-item").forEach((btn) => {
+    side.querySelectorAll(".gm-mission-shot").forEach((btn) => {
       btn.addEventListener("click", () => {
         index = Number(btn.dataset.i) || 0;
         renderFeature(index, true);

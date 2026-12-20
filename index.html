@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 
 <head>
@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/hud-main.css?v=5.2l08">
+    <link rel="stylesheet" href="css/hud-main.css?v=5.2l15">
     <!-- Yandex.Metrika counter -->
     <noscript><div><img src="https://mc.yandex.ru/watch/106920579" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
@@ -134,18 +134,16 @@
           <button class="gm-arrow" type="button" id="gmNext" aria-label="Следующий">→</button>
         </div>
       </div>
-      <div class="gm-cases-body">
-        <article class="gm-feature" id="gmFeature"></article>
-        <aside class="gm-mission">
-          <h2>Список проектов</h2>
-          <div id="gmSide"></div>
+      <div class="gm-cases-body gm-cases-body--v2">
+        <article class="gm-feature gm-feature--stage" id="gmFeature"></article>
+        <aside class="gm-mission gm-mission--shots" aria-label="Кейсы">
+          <div id="gmSide" role="tablist"></div>
         </aside>
       </div>
     </section>
 
     <section class="gm-process gm-section" id="process" data-reveal>
       <div class="gm-section-head">
-        <span class="gm-kicker">Процесс</span>
         <h2 class="gm-sec-title">Как работаю</h2>
       </div>
       <div class="gm-quest" id="gmProcessTrack">
@@ -194,14 +192,13 @@
           <img src="assets/img/ЭТО Я.jpg" alt="Разработчик dev2026" width="420" height="525" loading="lazy" />
         </div>
         <div class="gm-about-body">
-          <span class="gm-kicker">Обо мне</span>
           <h2 class="gm-sec-title">Fullstack / DevOps</h2>
           <div class="gm-about-text">
-            <p>Более 5 лет коммерческого опыта в разработке, основная специализация Python Backend. Работал над коммерческими продуктами в Skillbox, финтех-секторе, участвовал в развитии технологического стартапа Wikibot.</p>
-            <p>Последние 2 года работаю как самозанятый разработчик, самостоятельно или с командой, реализуя проекты полного цикла.</p>
-            <p>Закрываю весь технический стек разработки: от проектирования архитектуры и серверной логики до реализации микросервисов, веб-приложений, Telegram-ботов и сайтов.</p>
-            <p>Отдельное направление — AI/LLM: внедрение в бизнес интеллектуальных агентов, интеграция нейросетей и систем обработки данных.</p>
-            <p><strong>Готов обсудить вашу задачу, предложить техническое решение и оценить реализацию.</strong></p>
+            <p>Более 5 лет коммерческого опыта в разработке, основная специализация <mark>Python Backend</mark>. Работал над коммерческими продуктами в <mark>Skillbox</mark>, финтех-секторе, участвовал в развитии технологического стартапа <mark>Wikibot</mark>.</p>
+            <p>Последние 2 года работаю как самозанятый разработчик, самостоятельно или с командой, реализуя проекты <mark>полного цикла</mark>.</p>
+            <p>Закрываю весь технический стек: от архитектуры и серверной логики до микросервисов, веб-приложений, <mark>Telegram-ботов</mark> и сайтов.</p>
+            <p>Отдельное направление — <mark>AI/LLM</mark>: внедрение интеллектуальных агентов, интеграция нейросетей и систем обработки данных.</p>
+            <p><mark>Готов обсудить вашу задачу</mark>, предложить решение и оценить реализацию.</p>
           </div>
         </div>
       </div>
@@ -209,16 +206,14 @@
 
     <section class="gm-prices gm-section" id="prices" data-reveal>
       <div class="gm-section-head">
-        <span class="gm-kicker">Прозрачные цены</span>
         <h2 class="gm-sec-title">Стоимость</h2>
       </div>
       <div class="gm-price-levels">
         <article class="gm-level">
           <div class="gm-level__top"><span>Уровень</span><b>Старт</b></div>
           <div class="gm-level__price">от 10 000 ₽</div>
-          <p>Быстрый MVP: бот, простой ассистент или первая автоматизация.</p>
-          <ul>
-            <li>Телеграм-боты / Mini Apps</li>
+          <ul class="gm-level__feats">
+            <li>Телеграм-боты и Mini Apps</li>
             <li>Базовые AI-сценарии</li>
             <li>Короткий срок запуска</li>
           </ul>
@@ -226,19 +221,17 @@
         <article class="gm-level gm-level--mid">
           <div class="gm-level__top"><span>Уровень</span><b>Продукт</b></div>
           <div class="gm-level__price">от 25 000 ₽</div>
-          <p>Рабочий продукт под задачу бизнеса: внедрение ИИ, сервисы, интеграции.</p>
-          <ul>
+          <ul class="gm-level__feats">
             <li>AI-ассистенты и агенты</li>
             <li>Внедрение ИИ в процессы</li>
-            <li>CRM / API / оплаты</li>
+            <li>CRM, API и оплаты</li>
           </ul>
         </article>
         <article class="gm-level gm-level--hi">
           <div class="gm-level__top"><span>Уровень</span><b>Система</b></div>
           <div class="gm-level__price">от 50 000 ₽</div>
-          <p>Сборка под ключ: сайт, кастом, приложение или сложная архитектура.</p>
-          <ul>
-            <li>Сайты и кастом</li>
+          <ul class="gm-level__feats">
+            <li>Сайты и кастомная разработка</li>
             <li>Приложения и микросервисы</li>
             <li>Полный цикл до релиза</li>
           </ul>
@@ -249,7 +242,6 @@
 
     <section class="gm-stack gm-section" id="stack" data-reveal>
       <div class="gm-section-head">
-        <span class="gm-kicker">Технологии</span>
         <h2 class="gm-sec-title">Стек</h2>
       </div>
       <div class="gm-stack-grid">
@@ -330,13 +322,11 @@
     </div>
   </div>
 
-  <div class="gm-note">GAME SELECT · v5.2l07</div>
-
   <script src="js/config.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/leads.js?v=l01"></script>
-  <script src="js/cases-data.js?v=5.0e"></script>
-  <script src="js/hud-main.js?v=5.2l02"></script>
+  <script src="js/cases-data.js?v=5.0f"></script>
+  <script src="js/hud-main.js?v=5.2l15"></script>
   <script src="js/gm-arcade.js?v=5.2l06c"></script>
   <script src="js/gm-hero-levels.js?v=1"></script>
 </body>

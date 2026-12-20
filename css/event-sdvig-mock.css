@@ -1,11 +1,11 @@
-/* Сдвиг — цельная карточка. Гибрид 3 стилей. v5 */
+/* Сдвиг — постерный удар, красный якорь. v10 */
 
 :root {
-  --ink: #0a0a0a;
+  --ink: #050505;
   --paper: #ffffff;
-  --muted: #555;
-  --line: #e8e8e8;
-  --red: #ff3b21;
+  --muted: #4a4a4a;
+  --line: #e2e2e2;
+  --red: #ff2a12;
   --font-display: "Archivo Black", Impact, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-body: "Manrope", Helvetica, Arial, sans-serif;
@@ -26,7 +26,7 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-body);
-  background: #fff;
+  background: #f2f2f0;
 }
 
 .grain {
@@ -34,7 +34,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 50;
-  opacity: 0.04;
+  opacity: 0.06;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -66,6 +66,9 @@ a {
   background: #fff;
   position: relative;
   isolation: isolate;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 24px 60px rgba(0, 0, 0, 0.06);
 }
 
 /* top */
@@ -84,8 +87,8 @@ a {
 .logo {
   justify-self: center;
   font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -179,10 +182,10 @@ a {
 .hero h1 {
   margin: 0 0 14px;
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+  font-size: clamp(2.35rem, 4.8vw, 3.35rem);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 .hero h1 em {
@@ -204,28 +207,41 @@ a {
 
 .hero__type {
   font-family: var(--font-display);
-  font-size: clamp(4.5rem, 14vw, 8.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.05em;
+  font-size: clamp(5rem, 15vw, 9.2rem);
+  line-height: 0.78;
+  letter-spacing: -0.06em;
   text-transform: uppercase;
   color: var(--red);
   text-align: right;
   user-select: none;
+  text-shadow: 3px 3px 0 rgba(5, 5, 5, 0.08);
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 22px;
+  padding: 13px 24px;
   border-radius: 999px;
   background: var(--red);
   color: #000;
-  font: 700 0.72rem/1 var(--font-body);
-  letter-spacing: 0.08em;
+  font: 800 0.72rem/1 var(--font-body);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 0;
   cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .ghost {

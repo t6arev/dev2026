@@ -1,11 +1,11 @@
-/* КАДЭ — чистый макет для кейса, без внешней «сцены» */
+/* КАДЭ — тушь + искра. v13 */
 
 :root {
-  --ink: #12110f;
-  --mark: #0d5c63;
-  --spark: #e85d04;
-  --paper: #f4efe6;
-  --muted: #2e2e2e;
+  --ink: #0e0d0b;
+  --mark: #0a4f55;
+  --spark: #f05300;
+  --paper: #f6f0e4;
+  --muted: #2a2a28;
   --font-display: "Archivo Black", "Arial Narrow", Impact, sans-serif;
   --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
 }
@@ -77,16 +77,16 @@ body::-webkit-scrollbar-thumb {
   right: 0;
   z-index: 0;
   font-family: "Noto Serif JP", "Yu Mincho", "MS Mincho", serif;
-  font-size: clamp(140px, 32vw, 280px);
+  font-size: clamp(150px, 34vw, 300px);
   line-height: 0.75;
   letter-spacing: -0.06em;
   text-align: center;
   color: var(--mark);
-  filter: blur(16px);
-  opacity: 0.32;
+  filter: blur(14px);
+  opacity: 0.4;
   pointer-events: none;
   user-select: none;
-  transform: rotate(-2deg);
+  transform: rotate(-2.5deg);
   overflow: hidden;
 }
 
@@ -276,7 +276,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .hero__sub {
-  margin: 10px 0 0;
+  margin: 22px 0 0;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -288,8 +288,8 @@ body::-webkit-scrollbar-thumb {
   overflow: hidden;
   aspect-ratio: 5 / 4;
   background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 10px 12px 0 rgba(13, 92, 99, 0.18);
+  border: 2.5px solid var(--ink);
+  box-shadow: 12px 14px 0 rgba(10, 79, 85, 0.28);
 }
 
 .hero__eyes img {
@@ -329,22 +329,23 @@ body::-webkit-scrollbar-thumb {
 .hero__slash path {
   fill: none;
   stroke: var(--spark);
-  stroke-width: 6.5;
+  stroke-width: 7.5;
   stroke-linecap: round;
 }
 
 .hero__word {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(72px, 18vw, 128px);
-  line-height: 0.78;
-  letter-spacing: -0.07em;
+  font-size: clamp(78px, 19vw, 138px);
+  line-height: 0.74;
+  letter-spacing: -0.08em;
   text-align: left;
   text-transform: lowercase;
 }
 
 .hero__word-b {
   color: var(--mark);
+  -webkit-text-stroke: 0.5px rgba(10, 79, 85, 0.35);
 }
 
 .hero__scribble {
