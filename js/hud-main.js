@@ -71,8 +71,9 @@
 
   const IMG_VER = "sharp3";
   /* спокойный проезд до конца (~70–80 сек в одну сторону на длинных макетах) */
-  const CRAWL_SPEED = 0.32;
-  const CRAWL_ONE_WAY_SEC = 75;
+  /* одна спокойная скорость для всех превью, чуть быстрее прежней медленной */
+  /* ~30% медленнее прежней 0.45 */
+  const CRAWL_SPEED = 0.315;
 
   const LAYOUT_W = 1024;
   const IFRAME_H_CAP = 3600;
@@ -149,6 +150,7 @@
     live: false,
     raf: 0,
     scale: 1,
+    paused: false,
   };
 
   function stopStageCrawl() {
@@ -220,14 +222,15 @@
       stageState.raf = requestAnimationFrame(tickStage);
       return;
     }
-    const step = Math.max(CRAWL_SPEED, max / (CRAWL_ONE_WAY_SEC * 60));
-    stageState.y += step * stageState.dir;
-    if (stageState.y >= max) {
-      stageState.y = max;
-      stageState.dir = -1;
-    } else if (stageState.y <= 0) {
-      stageState.y = 0;
-      stageState.dir = 1;
+    if (!stageState.paused && !(feature && feature.matches(":hover"))) {
+      stageState.y += CRAWL_SPEED * stageState.dir;
+      if (stageState.y >= max) {
+        stageState.y = max;
+        stageState.dir = -1;
+      } else if (stageState.y <= 0) {
+        stageState.y = 0;
+        stageState.dir = 1;
+      }
     }
     applyStageY();
     stageState.raf = requestAnimationFrame(tickStage);
@@ -387,6 +390,18 @@
     index = (index + delta + order.length) % order.length;
     renderFeature(index, true);
   }
+
+  const homePort = feature?.querySelector("[data-stage-port]") || feature;
+  const pauseHomeOn = () => {
+    stageState.paused = true;
+  };
+  const pauseHomeOff = () => {
+    stageState.paused = false;
+  };
+  homePort?.addEventListener("pointerenter", pauseHomeOn);
+  homePort?.addEventListener("pointerleave", pauseHomeOff);
+  homePort?.addEventListener("mouseenter", pauseHomeOn);
+  homePort?.addEventListener("mouseleave", pauseHomeOff);
 
   prevBtn?.addEventListener("click", () => go(-1));
   nextBtn?.addEventListener("click", () => go(1));

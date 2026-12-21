@@ -32,9 +32,9 @@
       text-transform: uppercase;
       letter-spacing: -0.02em;
     }
-    .bar a {
-      color: inherit;
-      text-decoration: none;
+    .bar button {
+      appearance: none;
+      cursor: pointer;
       padding: 8px 12px;
       border: 2px solid var(--ink);
       background: var(--red);
@@ -43,6 +43,10 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       box-shadow: 2px 2px 0 var(--ink);
+    }
+    .bar button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
     .shot {
       width: min(1100px, 100%);
@@ -58,7 +62,7 @@
 <body>
   <header class="bar">
     <strong id="title">Макет</strong>
-    <a href="javascript:window.close()">Закрыть</a>
+    <button type="button" id="closePreview">Закрыть</button>
   </header>
   <img class="shot" id="shot" alt="Превью сайта целиком" />
   <script>
@@ -72,6 +76,28 @@
     if (img && ver && img.indexOf("?") === -1) img += "?v=" + ver;
     if (img) shot.src = img;
     else shot.alt = "Нет картинки";
+
+    function fallbackUrl() {
+      const home = "/cases/prodajushchiy-lending/";
+      const ref = document.referrer;
+      try {
+        if (ref) {
+          const u = new URL(ref);
+          if (u.origin === location.origin) return ref;
+        }
+      } catch (_) {}
+      return home;
+    }
+
+    function closePreview() {
+      try { window.close(); } catch (_) {}
+      location.replace(fallbackUrl());
+    }
+
+    document.getElementById("closePreview").addEventListener("click", closePreview);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closePreview();
+    });
   </script>
 </body>
 </html>

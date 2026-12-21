@@ -109,6 +109,10 @@ async function submitLead(data) {
         if (err?.name === 'AbortError') {
             throw new Error('Сервер заявок не отвечает. Заявка не отправлена — попробуйте чуть позже.');
         }
+        // Ответ сервера (имя/контакт) не затирать общей фразой
+        if (err instanceof Error && err.message && !/failed to fetch|networkerror|load failed/i.test(err.message)) {
+            throw err;
+        }
         throw new Error('Не удалось отправить заявку через бота. Попробуйте ещё раз через минуту.');
     } finally {
         clearTimeout(timeoutId);

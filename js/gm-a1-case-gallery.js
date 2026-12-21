@@ -9,7 +9,9 @@
   /* внутри iframe 100dvh = высота iframe → без фикса герой раздувается в чёрное */
   const LAYOUT_W = 1024;
   const IFRAME_H_CAP = 8000;
-  const CRAWL_ONE_WAY_SEC = 32;
+  /* одна спокойная скорость для всех макетов, чуть быстрее прежней медленной */
+  /* ~30% медленнее прежней 0.45 */
+  const CRAWL_SPEED = 0.315;
 
   function freezeIframeViewport(doc, vh) {
     if (!doc) return;
@@ -294,8 +296,9 @@
       if (!stage._max || stage._tick % 90 === 0) measure(stage);
       const max = stage._max || 0;
       if (max < 40) return;
-      const speed = Math.max(0.55, max / (CRAWL_ONE_WAY_SEC * 60));
-      stage._y = (stage._y || 0) + speed * (stage._dir || 1);
+      /* :hover надёжнее pointerenter — iframe/оверлеи не сбивают паузу */
+      if (stage._paused || stage.matches(":hover")) return;
+      stage._y = (stage._y || 0) + CRAWL_SPEED * (stage._dir || 1);
       if (stage._y >= max) {
         stage._y = max;
         stage._dir = -1;
@@ -332,6 +335,18 @@
       startCrawl(stage);
     }
 
+    const view = stage.querySelector("[data-preview-link]");
+    if (view) {
+      view.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const href = view.getAttribute("href");
+        if (!href) return;
+        const popup = window.open(href, "_blank");
+        if (popup) event.preventDefault();
+      });
+    }
+
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.classList.contains("is-on")) return;
@@ -342,6 +357,18 @@
         setCase(stage, btn, buttons);
       });
     });
+
+    const port = stage.querySelector(".g-stage__port") || stage;
+    const pauseOn = () => {
+      stage._paused = true;
+    };
+    const pauseOff = () => {
+      stage._paused = false;
+    };
+    port.addEventListener("pointerenter", pauseOn);
+    port.addEventListener("pointerleave", pauseOff);
+    port.addEventListener("mouseenter", pauseOn);
+    port.addEventListener("mouseleave", pauseOff);
 
     window.addEventListener("a1-timer-done", () => {
       fitStage(stage);
