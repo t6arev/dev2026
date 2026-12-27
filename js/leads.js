@@ -191,6 +191,23 @@ function showFormError(formEl, message) {
     }
     err.textContent = message;
     err.hidden = !message;
+    const ok = formEl.querySelector('.form-success');
+    if (ok && message) ok.hidden = true;
+}
+
+function showFormSuccessPersist(formEl) {
+    let ok = formEl.querySelector('.form-success');
+    if (!ok) {
+        ok = document.createElement('p');
+        ok.className = 'form-success';
+        ok.setAttribute('tabindex', '-1');
+        formEl.appendChild(ok);
+    }
+    if (!ok.textContent.trim()) {
+        ok.textContent = 'Заявка отправлена. Я свяжусь с вами по указанному контакту.';
+    }
+    ok.hidden = false;
+    try { ok.focus({ preventScroll: false }); } catch (_) { /* ignore */ }
 }
 
 function resetHudChannel(formEl) {
@@ -216,6 +233,8 @@ function initHudLeadForms() {
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
             showFormError(this, '');
+            const prevOk = this.querySelector('.form-success');
+            if (prevOk) prevOk.hidden = true;
 
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalLabel = submitBtn ? submitBtn.textContent : '';
@@ -233,6 +252,15 @@ function initHudLeadForms() {
 
             if (!name || name.length < 2) {
                 showFormError(this, 'Укажите имя');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalLabel;
+                }
+                return;
+            }
+
+            if (this.dataset.requireContact === '1' && !contact) {
+                showFormError(this, 'Укажите контакт');
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalLabel;
@@ -294,7 +322,11 @@ function initHudLeadForms() {
                 this.reset();
                 initContactChannel(this);
                 resetHudChannel(this);
-                showSuccessToast();
+                if (this.dataset.successPersist === '1') {
+                    showFormSuccessPersist(this);
+                } else {
+                    showSuccessToast();
+                }
             } catch (err) {
                 showFormError(this, err.message || 'Не удалось отправить заявку');
             } finally {

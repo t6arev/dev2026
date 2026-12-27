@@ -267,7 +267,30 @@
       view.href = preview;
       view.setAttribute("aria-label", "Смотреть макет: " + name);
     }
+    const gallery = stage.closest("[data-gallery]");
+    const meta = gallery && gallery.parentElement
+      ? gallery.parentElement.querySelector("[data-case-meta]")
+      : document.querySelector("[data-case-meta]");
+    if (meta) {
+      const nicheOut = meta.querySelector("[data-meta-niche]");
+      const taskOut = meta.querySelector("[data-meta-task]");
+      const shownOut = meta.querySelector("[data-meta-shown]");
+      if (nicheOut) nicheOut.textContent = niche;
+      if (taskOut) taskOut.textContent = btn.getAttribute("data-task") || "";
+      if (shownOut) shownOut.textContent = btn.getAttribute("data-shown") || "";
+    }
     return name;
+  }
+
+  function setStaticCase(stage, btn) {
+    applyCaseChrome(stage, btn);
+    const img = stage.querySelector("[data-preview-img]");
+    const src = btn.getAttribute("data-preview-img") || "";
+    const alt = btn.getAttribute("data-preview-alt") || ("Макет «" + (btn.getAttribute("data-name") || "") + "»");
+    if (img && src) {
+      img.src = src;
+      img.alt = alt;
+    }
   }
 
   function setCase(stage, btn, buttons) {
@@ -314,8 +337,36 @@
 
   galleries.forEach((gallery) => {
     const stage = gallery.querySelector("[data-gallery-stage]");
-    const buttons = Array.from(gallery.querySelectorAll(".g-side [data-src]"));
+    const staticMode = gallery.getAttribute("data-gallery-mode") === "static";
+    const buttons = Array.from(
+      gallery.querySelectorAll(staticMode ? ".g-side [data-preview-img]" : ".g-side [data-src]")
+    );
     if (!stage) return;
+
+    if (staticMode) {
+      const view = stage.querySelector("[data-preview-link]");
+      if (view) {
+        view.addEventListener("click", (event) => {
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const href = view.getAttribute("href");
+          if (!href) return;
+          const popup = window.open(href, "_blank");
+          if (popup) event.preventDefault();
+        });
+      }
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("is-on")) return;
+          buttons.forEach((b) => {
+            b.classList.toggle("is-on", b === btn);
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          setStaticCase(stage, btn);
+        });
+      });
+      return;
+    }
 
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
