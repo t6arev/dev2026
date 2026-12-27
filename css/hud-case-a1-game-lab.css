@@ -61,7 +61,7 @@ img { max-width: 100%; display: block; }
   display: grid;
   justify-items: center;
   gap: 4px;
-  min-width: 56px;
+  min-width: 64px;
   font-family: var(--font-m);
   font-size: 10px;
   font-weight: 700;
