@@ -302,6 +302,23 @@ function initHudLeadForms() {
                 };
                 if (task) payload.task = task;
 
+                const direction = (this.dataset.leadDirection || '').trim();
+                if (direction) payload.direction = direction;
+                payload.pageUrl = window.location.href;
+
+                const attr = typeof window.getLeadAttribution === 'function'
+                    ? window.getLeadAttribution()
+                    : null;
+                if (attr) {
+                    if (attr.utm_source) payload.utm_source = attr.utm_source;
+                    if (attr.utm_medium) payload.utm_medium = attr.utm_medium;
+                    if (attr.utm_campaign) payload.utm_campaign = attr.utm_campaign;
+                    if (attr.utm_content) payload.utm_content = attr.utm_content;
+                    if (attr.utm_term) payload.utm_term = attr.utm_term;
+                    if (attr.yclid) payload.yclid = attr.yclid;
+                    if (attr.landing) payload.landing = attr.landing;
+                }
+
                 const leadResult = await submitLead(payload);
                 if (!leadResult?.fallback) {
                     if (this.id === 'quizForm') trackLeadQuizSuccess();

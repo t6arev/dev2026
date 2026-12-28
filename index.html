@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/hud-main.css?v=5.2l16">
+    <link rel="stylesheet" href="css/hud-main.css?v=5.2l17">
     <!-- Yandex.Metrika counter -->
     <noscript><div><img src="https://mc.yandex.ru/watch/106920579" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
@@ -68,6 +68,7 @@
       <a class="gm-logo" href="/">dev2026</a>
       <div class="gm-nav-map" aria-label="Карта уровней">
         <div class="gm-nav-map__progress" id="gmNavProgress" aria-hidden="true"></div>
+        <a class="gm-nav-map__node" href="#directions" data-nav="directions"><i></i><span>Услуги</span></a>
         <a class="gm-nav-map__node" href="#cases" data-nav="cases"><i></i><span>Кейсы</span></a>
         <a class="gm-nav-map__node" href="#process" data-nav="process"><i></i><span>Процесс</span></a>
         <a class="gm-nav-map__node" href="#about" data-nav="about"><i></i><span>Обо мне</span></a>
@@ -124,6 +125,20 @@
         </div>
       </div>
     </header>
+
+    <section class="gm-dirs gm-section" id="directions" data-reveal>
+      <div class="gm-section-head">
+        <h2 class="gm-sec-title">Направления</h2>
+      </div>
+      <p class="gm-dirs__lead">Пять отдельных страниц услуг. Главная остаётся общей: здесь можно выбрать нужную задачу.</p>
+      <nav class="gm-dirs__list" aria-label="Направления услуг">
+        <a href="/landing/"><strong>Лендинги</strong><span>Одна страница под продукт или услугу</span></a>
+        <a href="/corporate-sites/"><strong>Корпоративные сайты</strong><span>Сайт компании с разделами и услугами</span></a>
+        <a href="/personal-sites/"><strong>Визитки и портфолио</strong><span>Сайт специалиста и его работ</span></a>
+        <a href="/web-design/"><strong>Дизайн и редизайн</strong><span>Новый образ сайта или полная переработка</span></a>
+        <a href="/custom-development/"><strong>Приложения и сервисы</strong><span>Кабинеты, логика, нестандартные задачи</span></a>
+      </nav>
+    </section>
 
     <section class="gm-cases gm-section" id="cases" data-reveal>
       <div class="gm-cases-head">
@@ -323,11 +338,12 @@
   </div>
 
   <script src="js/config.js"></script>
+  <script src="js/lead-attribution.js?v=1"></script>
   <script src="js/analytics.js"></script>
-  <script src="js/leads.js?v=l04"></script>
+  <script src="js/leads.js?v=l05"></script>
   <script src="js/cases-data.js?v=5.0g"></script>
   <script src="js/hud-main.js?v=5.2l20"></script>
-  <script src="js/gm-arcade.js?v=5.2l06c"></script>
+  <script src="js/gm-arcade.js?v=5.2l06d"></script>
   <script src="js/gm-hero-levels.js?v=1"></script>
 </body>
 </html>

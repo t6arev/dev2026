@@ -42,9 +42,10 @@
   let firstBiteDone = false;
   const cooled = new WeakMap();
 
-  const navOrder = ["cases", "process", "about", "prices", "stack", "contact"];
+  const navOrder = ["directions", "cases", "process", "about", "prices", "stack", "contact"];
   const levels = [
     "hero",
+    "directions",
     "cases",
     "process",
     "about",
@@ -315,7 +316,8 @@
 
   function mapSectionToNav(id) {
     if (navOrder.includes(id)) return id;
-    if (id === "hero" || id === "dirs") return "cases";
+    if (id === "hero") return "directions";
+    if (id === "dirs") return "cases";
     if (id === "faq" || id === "seo-grid") return "stack";
     return null;
   }

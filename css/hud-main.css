@@ -1794,6 +1794,38 @@ ul { list-style: none; }
   .gm-cases-body { min-width: 0; }
 }
 
+.gm-dirs__lead {
+  max-width: 40rem;
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+.gm-dirs__list {
+  display: grid;
+  gap: 10px;
+}
+.gm-dirs__list a {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: var(--stroke) solid var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.gm-dirs__list strong {
+  font-family: var(--font-d);
+  font-size: 1.05rem;
+}
+.gm-dirs__list span { color: var(--muted); }
+
+@media (min-width: 760px) {
+  .gm-dirs__list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gm-dirs__list a:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gm-fx,
   .gm-chomp { display: none !important; }

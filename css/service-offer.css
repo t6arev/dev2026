@@ -1,0 +1,231 @@
+/* Five service landings · same HUD language as A1, more air on type */
+
+.svc-page .g-hero--offer {
+  padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px);
+}
+
+.svc-page .g-h1--offer {
+  max-width: 16ch;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.svc-page .g-hero__lead {
+  max-width: 34ch;
+  line-height: 1.4;
+  margin-top: 18px;
+}
+
+.svc-page .g-hero__price {
+  line-height: 1.05;
+  letter-spacing: 0;
+  margin-top: 20px;
+}
+
+.svc-page .g-hero__term {
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+.svc-page .g-hero--offer .g-hero__actions {
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.svc-page .g-level {
+  padding: clamp(64px, 8vw, 104px) 0;
+}
+
+.svc-page .g-title {
+  max-width: 18ch;
+  line-height: 1.22;
+  letter-spacing: 0;
+  margin: 0 0 28px;
+}
+
+.svc-page .g-h2 {
+  line-height: 1.22;
+  letter-spacing: 0;
+  margin: 0 0 24px;
+}
+
+.svc-page .g-punches--face .g-punch {
+  padding: 28px 0;
+  gap: 24px;
+}
+
+.svc-page .g-punches--face .g-punch strong {
+  line-height: 1.28;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+
+.svc-page .g-punches--face .g-punch p {
+  line-height: 1.5;
+}
+
+.svc-page .g-include li {
+  padding: 22px 0;
+}
+
+.svc-page .g-include strong {
+  line-height: 1.28;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+
+.svc-page .g-include p {
+  line-height: 1.5;
+}
+
+.svc-page .g-faq {
+  gap: 14px;
+}
+
+.svc-page .g-faq__item summary {
+  line-height: 1.35;
+  letter-spacing: 0;
+  padding: 18px 18px;
+  gap: 16px;
+}
+
+.svc-kicker {
+  margin: 0 0 14px;
+  font-family: var(--font-m);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.svc-note {
+  margin: 0 0 24px;
+  color: var(--muted);
+  max-width: 46rem;
+  line-height: 1.5;
+}
+
+.svc-works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.svc-work {
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+}
+
+.svc-work a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.svc-work img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #111;
+}
+
+.svc-work div {
+  padding: 16px 18px 18px;
+}
+
+.svc-work strong {
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.svc-work p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.svc-steps {
+  display: grid;
+  gap: 0;
+  border-top: 3px solid var(--ink);
+}
+
+.svc-steps .g-punch {
+  padding: 24px 0;
+}
+
+.svc-price {
+  border: 2px solid var(--ink);
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--paper);
+}
+
+.svc-price strong {
+  display: block;
+  font-family: var(--font-d);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin-bottom: 12px;
+}
+
+.svc-price p {
+  margin: 0;
+  line-height: 1.5;
+  max-width: 46rem;
+}
+
+.svc-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 22px;
+  line-height: 1.45;
+}
+
+.svc-more a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.svc-page .g-end .g-title {
+  max-width: 18ch;
+  margin: 0 auto 24px;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.svc-page .gm-btn,
+.svc-page .btn {
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .svc-page .g-h1--offer,
+  .svc-page .g-title,
+  .svc-page .g-end .g-title {
+    max-width: 100%;
+  }
+
+  .svc-page .g-hero__lead {
+    max-width: 100%;
+  }
+
+  .svc-works { grid-template-columns: 1fr; }
+  .svc-work img { height: 180px; }
+
+  .svc-page .gm-nav-map {
+    gap: 8px 12px;
+  }
+
+  .svc-page .gm-nav-map__node {
+    min-width: 56px;
+    letter-spacing: 0.04em;
+  }
+}
